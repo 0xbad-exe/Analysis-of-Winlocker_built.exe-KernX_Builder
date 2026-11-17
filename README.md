@@ -9,6 +9,7 @@ Either way, you're welcome here. Feel free to explore this repository and dig in
 ## Table of Contents
 
 - [The Backstory](#the-backstory)
+- [KerneX builder] (#KerneX-builder)
 
 ## The Backstory
 
