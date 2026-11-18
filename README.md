@@ -42,7 +42,9 @@ Seeing a commercial software protection being used in malware development is som
 
 Let's be honest: would you spend four handred on software for a projection that doesn't guarantee you a bag of cash in return, especially when you can potentially get it for free? I have my doubts.
 
+<p align="center">
 <img width="719" height="522" alt="Screenshot_252" src="https://github.com/user-attachments/assets/2cb77468-e6a8-4277-9ca5-6eb2729d4415" />
+</p>
 <p align="center">
   Figure 1
 </p>
