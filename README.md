@@ -183,7 +183,7 @@ And that's where things started getting much more interesting.
 
 Further analysis would eventually put everything into perspective.
 
-## Source Code Analysis
+### Source Code Analysis
 
 From this point on, we enter the boring part of this malware overview: code analysis. Let's take a deep dive into its functionality and figure out what this Pokémon actually is.
 
