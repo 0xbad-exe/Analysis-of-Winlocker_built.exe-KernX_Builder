@@ -37,7 +37,7 @@ And that's exactly where this journey began.
 
 The builder is written in C# and targets the .NET platform. It is also protected using VMProtect (Figure 1).
 
-Seeing a commercial packer being used in malware development is somewhat unusual, but it certainly isn't unheard of. VMProtect is a capable protection solution to avoid annoying reverse engineers. However, I have a strong suspicion that the developers weren't particularly interested in paying for a legitimate license.
+Seeing a commercial software protection being used in malware development is somewhat unusual, but it certainly isn't unheard of. VMProtect is a capable protection solution to avoid annoying reverse engineers. However, I have a strong suspicion that the developers weren't particularly interested in paying for a legitimate license.
 
 Let's be honest: would you spend four handred on software for a projection that doesn't guarantee you a bag of cash in return, especially when you can potentially get it for free? I have my doubts.
 
