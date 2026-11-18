@@ -85,7 +85,12 @@ This functionality appears to be related to victim identification and the subseq
 
 At this point, you can probably start guessing what this software is actually designed to do. But let's not jump ahead. We'll get to the encryption mechanism, decryption process, and actual payload functionality later.
 
+<p align="center">
 <img width="749" height="496" alt="Screenshot_251" src="https://github.com/user-attachments/assets/f458214e-a920-4058-a76f-1b8bf7442d71" />
+</p>
+<p align="center">
+  Figure 2
+</p>
 
 ### Initial Assumptions
 
@@ -119,7 +124,12 @@ As you can see, the payload is written in the same programming language as the b
 
 But there's something else that might catch your attention. What is an MP4 file doing inside a PE32 executable? Just sitting there? Taking up space? Well, not quite (Figure 3).
 
+<p align="center">
 <img width="720" height="522" alt="Screenshot_254" src="https://github.com/user-attachments/assets/f560d439-678f-4787-aefd-4f711363a772" />
+</p>
+<p align="center">
+  Figure 3
+</p>
 
 While examining the executable in a hex editor, I searched for the MP4 `ftyp` box signature:
 
@@ -127,7 +137,12 @@ While examining the executable in a hex editor, I searched for the MP4 `ftyp` bo
 
 The search led me to offset `0x001C7200`, which turned out to be the starting point of the embedded MP4 file (Figure 4). From there, extracting the video was straightforward.
 
+<p align="center">
 <img width="513" height="326" alt="Screenshot_253" src="https://github.com/user-attachments/assets/549c86c4-f5ae-403a-8b07-b0223bc7ffbf" />
+</p>
+<p align="center">
+  Figure 4
+</p>
 
 ### The Video
 
@@ -141,7 +156,12 @@ Well, it doesn't really matter, because it's neither. The video isn't scary at a
 
 The plot is simple: some guy wanders around a creepy house in the dark, trying to find his granny. Eventually, he finds her. Dead? Alive? Honestly, I have no idea. At least she's still in one piece (Figure 5).
 
+<p align="center">
 <img width="922" height="511" alt="Screenshot_255" src="https://github.com/user-attachments/assets/b925d224-62fb-4657-bbd8-f09ec537bd41" />
+</p>
+<p align="center">
+  Figure 5
+</p>
 
 ### What Is the Video Doing Inside the Executable?
 
