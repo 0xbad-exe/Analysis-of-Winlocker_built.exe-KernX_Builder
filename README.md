@@ -96,7 +96,7 @@ Who knows? At this stage of the investigation, that was still an open question.
 
 ## Winlocker_built.exe
 
-## General-Information
+### General-Information
 
 **File hashes:**
 
