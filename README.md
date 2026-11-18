@@ -182,3 +182,24 @@ Why would someone use this malware in the wild if all it did was scare the victi
 And that's where things started getting much more interesting.
 
 Further analysis would eventually put everything into perspective.
+
+## Source Code Analysis
+
+From this point on, we enter the boring part of this malware overview: code analysis. Let's take a deep dive into its functionality and figure out what this Pokémon actually is.
+
+As mentioned earlier, the executable is protected using VMProtect, and that becomes painfully obvious once you start looking at the decompiled code. As you can see in (Figure 6), the decompilation output is an absolute mess.
+
+<p align="center">
+<img width="270" height="291" alt="Screenshot_256" src="https://github.com/user-attachments/assets/54421e3a-dcbd-4722-a433-1fb12898f1a5" />
+</p>
+<p align="center">
+  Figure 6
+</p>
+
+VMProtect employs various protection techniques to make reverse engineering more difficult, including code obfuscation, control-flow transformations, and other mechanisms that complicate static analysis. In this particular case, the resulting code is cluttered with numerous meaningless functions, misleading names, and enough garbage to make you question your life choices.
+
+And when I say numerous, I mean numerous. I literally had to scroll down from the very beginning 49 times just to get past all that garbage.
+
+Don't ask me why I did that. I was trying to be funny.
+
+After that, I nearly lost my mind. But don't worry — you won't have to suffer the same psychological damage just to understand what's going on inside this thing. I'll walk you through this coding hell and try to make sense of it.
