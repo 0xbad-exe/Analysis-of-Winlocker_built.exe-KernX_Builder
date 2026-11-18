@@ -187,7 +187,7 @@ Further analysis would eventually put everything into perspective.
 
 From this point on, we enter the boring part of this malware overview: code analysis. Let's take a deep dive into its functionality and figure out what this Pokémon actually is.
 
-As mentioned earlier, the executable is protected using VMProtect, and that becomes painfully obvious once you start looking at the decompiled code. As you can see in (Figure 6), the decompilation output is an absolute mess.
+As mentioned earlier, the executable is protected using VMProtect, and that becomes painfully obvious once you start looking at the decompiled code. As you can see in Figure 6, the decompilation output is an absolute mess.
 
 <p align="center">
 <img width="270" height="291" alt="Screenshot_256" src="https://github.com/user-attachments/assets/54421e3a-dcbd-4722-a433-1fb12898f1a5" />
