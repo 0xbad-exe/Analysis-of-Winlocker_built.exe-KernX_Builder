@@ -11,7 +11,6 @@ Either way, you're welcome here. Feel free to explore this repository and dig in
 - [The Backstory](#the-backstory)
 - [KerneX builder](#general-Information-KerneX-builder)
 - [Winlocker_built.exe](#general-Information)
-  -[The Video](#tape-information)
 
 ## The Backstory
 
