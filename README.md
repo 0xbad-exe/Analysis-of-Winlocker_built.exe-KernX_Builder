@@ -210,22 +210,6 @@ After going through the decompiled code and identifying the functions responsibl
 
 Here is a quick overview of what we're going to examine:
 
-### Source Code Analysis
-
-From this point on, we enter the boring part of this malware overview: code analysis. Let's take a deep dive into its functionality and figure out what this Pokémon actually is.
-
-As mentioned earlier, the executable is protected using VMProtect, and that becomes painfully obvious once you start looking at the decompiled code. As you can see in Figure 6, the decompilation output is an absolute mess.
-
-VMProtect employs various protection techniques to make reverse engineering more difficult, including code obfuscation, control-flow transformations, and other mechanisms that complicate static analysis. In this particular case, the resulting code is cluttered with numerous meaningless functions, misleading names, and enough garbage to make you question your life choices.
-
-And when I say *numerous*, I mean **numerous**. I literally had to scroll down from the very beginning 49 times just to get past all that garbage.
-
-Don't ask me why I did that. I was trying to be funny.
-
-After that, I nearly lost my mind. But don't worry — you won't have to suffer the same psychological damage just to understand what's going on inside this thing. I'll walk you through this coding hell and try to make sense of it.
-
-### Function Overview
-
 | Function | Description |
 |---|---|
 | `052B7089` | Main form |
