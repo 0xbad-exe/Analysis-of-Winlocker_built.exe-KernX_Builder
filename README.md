@@ -10,6 +10,7 @@ Either way, you're welcome here. Feel free to explore this repository and dig in
 
 - [The Backstory](#the-backstory)
 - [KerneX builder](#General-Information-KerneX-builder)
+- [Winlocker_built.exe](#General-Information)
 
 ## The Backstory
 
@@ -81,7 +82,6 @@ At this point, you can probably start guessing what this software is actually de
 
 <img width="749" height="496" alt="Screenshot_251" src="https://github.com/user-attachments/assets/f458214e-a920-4058-a76f-1b8bf7442d71" />
 
-
 ### Initial Assumptions
 
 Looking at the interface and available functionality, it already becomes difficult to associate this software with a supposed zero-day exploitation tool.
@@ -93,3 +93,67 @@ Instead, the available functionality points towards something rather different.
 However, appearances can be misleading. The builder's interface doesn't necessarily reveal everything happening under the hood. Could some exploitation functionality still be hidden somewhere inside?
 
 Who knows? At this stage of the investigation, that was still an open question.
+
+## Winlocker_built.exe
+
+## General-Information
+
+**File hashes:**
+
+| Algorithm | Hash |
+|---|---|
+| MD5 | `4921e37368e6b76a8fee4be1c4de2e3f` |
+| SHA1 | `7478dbef1aacfd0a025581ee208c61ff7421ddba` |
+| SHA256 | `5b2a80d5e26c283b9a298ab45fd43305bd5e73a8fb1f17d85e57e6f6fcbdf889` |
+
+Here it comes — the interesting part.
+
+To be honest, I wasn't particularly interested in the builder itself. What I really wanted to get my hands on was the generated payload.
+
+As you can see, the payload is written in the same programming language as the builder and uses the same protection software to make reverse engineering more difficult.
+
+But there's something else that might catch your attention. What is an MP4 file doing inside a PE32 executable? Just sitting there? Taking up space? Well, not quite (Figure 3).
+
+<img width="720" height="522" alt="Screenshot_254" src="https://github.com/user-attachments/assets/f560d439-678f-4787-aefd-4f711363a772" />
+
+While examining the executable in a hex editor, I searched for the MP4 `ftyp` box signature:
+
+`00 00 00 18 66 74 79 70 6D 70 34 32`
+
+The search led me to offset `0x001C7200`, which turned out to be the starting point of the embedded MP4 file (Figure 4). From there, extracting the video was straightforward.
+
+<img width="513" height="326" alt="Screenshot_253" src="https://github.com/user-attachments/assets/549c86c4-f5ae-403a-8b07-b0223bc7ffbf" />
+
+### The Video
+
+Well, you might want to prepare yourself for what's coming. Brace yourself for some terrifying nightmare fuel — the video!
+
+Nah, just kidding. Relax.
+
+What were you expecting? Some disturbing snuff film from obscure corners of the internet, accompanied by unsettling music and a VHS filter? Or perhaps a video recorded by a couple of friends using a potato instead of a camera?
+
+Well, it doesn't really matter, because it's neither. The video isn't scary at all. In fact, it's hilarious. I spent all ten minutes laughing at this masterpiece.
+
+The plot is simple: some guy wanders around a creepy house in the dark, trying to find his granny. Eventually, he finds her. Dead? Alive? Honestly, I have no idea. At least she's still in one piece (Figure 5).
+
+<img width="922" height="511" alt="Screenshot_255" src="https://github.com/user-attachments/assets/b925d224-62fb-4657-bbd8-f09ec537bd41" />
+
+### What Is the Video Doing Inside the Executable?
+
+Let's get back to the analysis. What is the purpose of embedding this video inside the executable in the first place?
+
+The video is apparently intended to be played in the background while the victim's computer is locked.
+
+That's stupid, but it might actually work.
+
+The idea is to create psychological pressure and push the victim into accepting whatever deal the threat actors are offering. It's a simple social-engineering technique that exploits one of the most basic human emotions: fear.
+
+Greed, curiosity, pity, lust, fear — there are plenty of ways to manipulate people. In this particular case, fear seems to be the weapon of choice.
+
+At this point, I started thinking that I might be dealing with nothing more than scareware. But something didn't quite add up.
+
+Why would someone use this malware in the wild if all it did was scare the victim? Scareware might be enough to prank a friend, mess with a school computer, or cause a few minutes of panic. But as a criminal operation? Where's the profit?
+
+And that's where things started getting much more interesting.
+
+Further analysis would eventually put everything into perspective.
