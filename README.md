@@ -333,7 +333,7 @@ Therefore, this does not establish a conventional single-instance execution guar
 
 Now we get to one of the most important parts of the constructor.
 
-The malware generates a victim-specific identifier, calculates the expected unlock code, and initializes the file cipher using that identifier.
+The malware generates a victim-specific identifier (you can see it in the figure 7 at the left bottom side), calculates the expected unlock code, and initializes the file cipher using that identifier.
 
 ```csharp
 this.victimId = VictimIdentity.GetVictimId();
