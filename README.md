@@ -1,4 +1,4 @@
-# Introduction
+`# Introduction
 
 If you're reading this, there's a good chance you're here for one of two reasons.
 
@@ -327,7 +327,7 @@ The mutex is created with two arguments. The first argument is set to `false`, m
 
 Interestingly, the returned mutex object is stored, but its state is never checked here. There is no ownership check or `WaitOne()` call in this snippet.
 
-Therefore, this does not establish a conventional single-instance execution guard. One possible explanation is that the mutex serves as a marker that other processes, potentially watchdog components, can check for. This is still an inference and needs to be verified by examining the other processes and their mutex-related operations.
+Therefore, this does not establish a conventional single-instance execution guard. One possible explanation is that the mutex serves as a marker that other processes, potentially watchdog components (The file exists in the resources, but it has not been analysed), can check for. This is still an inference and needs to be verified by examining the other processes and their mutex-related operations.
 
 **Victim ID, unlock code and cipher initialization**
 
