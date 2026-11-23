@@ -225,3 +225,232 @@ Here is a quick overview of what we're going to examine:
 | `990E86A5` | Anti-debugging check |
 
 We'll start with the main form and gradually work our way through the functionality, examining how all these components interact and what role they play in the malware's overall behavior.
+
+### `FormWinlocker`
+
+This is the main form responsible for orchestrating the winlocker's initialization and core functionality. It creates the full-screen window, generates the victim ID and expected unlock code, initializes the cipher, starts persistence and encryption routines, handles submitted unlock codes, and controls both the punishment mechanism and the uninstall process.
+
+To make the decompiled code easier to understand, I renamed functions and variables according to their observed logic and behavior. The snippets below use these reconstructed names rather than the original obfuscated identifiers.
+
+#### 1.1 Constructor
+
+**Video window initialization**
+
+The video window is displayed unless a previous crash has been detected or the malware is running in Safe Mode. If the video window cannot be created, the main form falls back to a plain dark background (RGB: 7, 16, 19).
+
+```csharp
+try
+{
+    if (Program.PreviousCrashDetected)
+    {
+        Program.LogEvent("video skipped (previous crash)");
+    }
+    else if (this.isSafeMode)
+    {
+        Program.LogEvent("video skipped (safe mode)");
+    }
+    else
+    {
+        this.videoWindow = new VideoBackgroundForm();
+
+        CallProxy.Targets[430 /*Form.Show*/](this.videoWindow);
+
+        Program.LogProgress("video window shown");
+
+        CallProxy.Targets[40](this, this.videoWindow);
+    }
+}
+catch
+{
+    this.videoWindow = null;
+}
+
+if (this.videoWindow == null)
+{
+    CallProxy.Targets[270 /*TransparencyKey=*/](
+        this,
+        CallProxy.Targets[3 /*Color.Empty*/]()
+    );
+
+    CallProxy.Targets[210 /*BackColor=*/](
+        this,
+        CallProxy.Targets[323 /*Color.FromArgb*/](7, 16, 19)
+    );
+}
+```
+
+**Debugger check**
+
+Immediately after the video window initialization, the malware performs a debugger check.
+
+If a debugger is detected, an event is logged and the process terminates using `Environment.Exit(0)`.
+
+An important detail here is the execution order: the debugger check happens after the video window has already been displayed. Furthermore, this check is only performed at this particular call site. A debugger attached later will not be detected by this check alone.
+
+```csharp
+if (DebuggerCheck.IsDebuggerAttached())
+{
+    Program.LogEvent("debugger attached — exit");
+
+    CallProxy.Targets[407 /*Environment.Exit*/](0);
+}
+```
+
+**Mutex initialization**
+
+Next, the malware attempts to create a named global mutex:
+
+```csharp
+try
+{
+    FormWinlocker.sessionMutex =
+        CallProxy.Targets[44 /*new Mutex*/](
+            false,
+            "Global\\WinHostSvc_Session"
+        );
+}
+catch
+{
+}
+```
+
+The mutex is created with two arguments. The first argument is set to `false`, meaning the calling thread does not initially acquire ownership of the mutex.
+
+Interestingly, the returned mutex object is stored, but its state is never checked here. There is no ownership check or `WaitOne()` call in this snippet.
+
+Therefore, this does not establish a conventional single-instance execution guard. One possible explanation is that the mutex serves as a marker that other processes, potentially watchdog components, can check for. This is still an inference and needs to be verified by examining the other processes and their mutex-related operations.
+
+**Victim ID, unlock code and cipher initialization**
+
+Now we get to one of the most important parts of the constructor.
+
+The malware generates a victim-specific identifier, calculates the expected unlock code, and initializes the file cipher using that identifier.
+
+```csharp
+this.victimId = VictimIdentity.GetVictimId();
+
+this.expectedUnlockCode =
+    VictimIdentity.ComputeUnlockCode(this.victimId);
+
+this.cipher = new FileCipher(this.victimId);
+```
+
+The generated victim ID is also displayed in the main window.
+
+If the identifier contains at least eight characters, the interface displays only the first and last four characters, separated by a dash.
+
+For shorter identifiers, the entire value is displayed.
+
+```csharp
+if (CallProxy.Targets[215 /*String.Length*/](this.victimId) >= 8)
+{
+    CallProxy.Targets[361 /*Text=*/](
+        this.idLabel,
+        CallProxy.Targets[7 /*Concat4*/](
+            "ID: ",
+            CallProxy.Targets[37 /*Substring*/](
+                this.victimId, 0, 4
+            ),
+            "-",
+            CallProxy.Targets[37 /*Substring*/](
+                this.victimId, 4, 4
+            )
+        )
+    );
+}
+else
+{
+    ControlShim.SetText(
+        this.idLabel,
+        CallProxy.Targets[2 /*Concat2*/](
+            "ID: ",
+            this.victimId
+        )
+    );
+}
+```
+
+Notice that the same victim ID is passed to the `FileCipher` constructor. This is particularly interesting and will become more relevant when we examine the encryption and decryption mechanisms later.
+
+**Countdown, keyboard hook and event registration**
+
+The constructor then initializes the remaining interface functionality.
+
+First, mouse event handlers are registered for the submit button. A new countdown timer is created, its text-change event is connected to the corresponding handler, and the timer is started with an argument of `24`.
+
+```csharp
+ControlShim.AddMouseEnterHandler(
+    this.submitButton,
+    CallProxy.Targets[179 /*new EventHandler*/](
+        this,
+        ldftn(OnSubmitButtonMouseEnter)
+    )
+);
+
+CallProxy.Targets[290 /*MouseLeave+=*/](
+    this.submitButton,
+    CallProxy.Targets[179 /*new EventHandler*/](
+        this,
+        ldftn(OnSubmitButtonMouseLeave)
+    )
+);
+
+this.countdown = new CountdownTimer();
+
+this.countdown.TextChanged +=
+    this.OnCountdownTextChanged;
+
+this.countdown.Start(24);
+```
+
+Next, the malware attempts to install a keyboard hook. If installation fails, the exception message is written to the application log.
+
+```csharp
+try
+{
+    KeyboardHook.Install();
+}
+catch (Exception ex)
+{
+    Program.LogEvent(
+        CallProxy.Targets[2 /*Concat2*/](
+            "keyboard hook: ",
+            CallProxy.Targets[228 /*Exception.Message*/](ex)
+        )
+    );
+}
+```
+
+Finally, the main form enables key preview and registers handlers for keyboard and form events.
+
+```csharp
+FormShim.SetKeyPreview(this, true);
+
+CallProxy.Targets[421 /*KeyDown+=*/](
+    this,
+    CallProxy.Targets[433 /*new KeyEventHandler*/](
+        this,
+        ldftn(OnFormKeyDown)
+    )
+);
+
+CallProxy.Targets[205 /*KeyPress+=*/](
+    this,
+    CallProxy.Targets[225 /*new KeyPressEventHandler*/](
+        this,
+        ldftn(OnFormKeyPress)
+    )
+);
+
+CallProxy.Targets[113 /*Shown+=*/](
+    this,
+    CallProxy.Targets[179 /*new EventHandler*/](
+        this,
+        ldftn(OnFormShown)
+    )
+);
+```
+
+At this point, the main form has completed its initial setup. The video window (if available), debugger check, mutex, victim identification, cipher initialization, countdown timer, keyboard hook, and event handlers have all been addressed.
+
+There is still plenty to investigate, particularly how the registered handlers interact with the encryption routine and what happens when the countdown expires.
