@@ -286,6 +286,7 @@ if (this.videoWindow == null)
   Figure 7
 </p>
 
+Do not freak out this is the vm machine... 
 
 **Debugger check**
 
