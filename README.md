@@ -226,7 +226,7 @@ Here is a quick overview of what we're going to examine:
 
 We'll start with the main form and gradually work our way through the functionality, examining how all these components interact and what role they play in the malware's overall behavior.
 
-### `FormWinlocker`
+### FormWinlocker
 
 This is the main form responsible for orchestrating the winlocker's initialization and core functionality. It creates the full-screen window, generates the victim ID and expected unlock code, initializes the cipher, starts persistence and encryption routines, handles submitted unlock codes, and controls both the punishment mechanism and the uninstall process.
 
@@ -278,6 +278,14 @@ if (this.videoWindow == null)
     );
 }
 ```
+
+<p align="center">
+<img width="1718" height="956" alt="Screenshot_250" src="https://github.com/user-attachments/assets/b6c2f760-a90f-4cd9-881e-cbdf0d260f1e" />
+</p>
+<p align="center">
+  Figure 7
+</p>
+
 
 **Debugger check**
 
