@@ -1011,7 +1011,7 @@ private static void KillProcessesByName(string processName)  // was 36135E3C
 ```
 
 `StopLockEnforcement` removes the keyboard hook, makes one call whose
-target is not determinable (`UnresolvedShim1.Call`, **\[unverified\]**)
+target is not determinable
 and pauses the countdown:
 
 ``` csharp
