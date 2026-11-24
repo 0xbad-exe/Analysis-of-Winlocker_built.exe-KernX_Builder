@@ -936,12 +936,6 @@ internal void EncryptOne(string path)  // was DA9FEF94
 }
 ```
 
-The starting directories are selected by `GetEncryptionRoots()`
-(implemented by the iterator labelled `EncryptionRootsIterator`). The read-only field
-`userProfilePath = Environment.GetFolderPath(UserProfile)` suggests that
-the user's profile is one of the encryption roots, but this remains
-**\[unverified\]**.
-
 ### 1.6 Unlock and uninstall
 
 **Lock-screen state during decryption.** While decryption is in
