@@ -937,8 +937,7 @@ internal void EncryptOne(string path)  // was DA9FEF94
 ```
 
 The starting directories are selected by `GetEncryptionRoots()`
-(implemented by the iterator labelled `EncryptionRootsIterator`), which
-was **not** included in the supplied code. The read-only field
+(implemented by the iterator labelled `EncryptionRootsIterator`). The read-only field
 `userProfilePath = Environment.GetFolderPath(UserProfile)` suggests that
 the user's profile is one of the encryption roots, but this remains
 **\[unverified\]**.
