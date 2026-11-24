@@ -1099,12 +1099,7 @@ private void CreatePlayer()  // was 311F2AB6
 
 `OnShown()` first calls the base implementation and then schedules
 `BeginStartPlayback()` through `BeginInvoke()`. That method starts an
-asynchronous state machine (`VideoShownStateMachine`). **The video
-source is not defined in this class.** The URL or file path, overlay
-extraction, and player configuration (`ApplyPlayerSettings()` →
-`ApplySettings()`) are handled by that state machine or by
-`MediaPlayerControl`; neither implementation was included in the
-supplied code. Whether audio is enabled therefore remains unknown:
+asynchronous state machine (`VideoShownStateMachine`). 
 
 ``` csharp
 protected override void OnShown(EventArgs e)
