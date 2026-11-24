@@ -1411,16 +1411,6 @@ The unlock code is derived as `SHA256(normalise(ID) + "KernX_Lab")`. The
 first eight hexadecimal characters of the digest are returned in **upper
 case**. `normalise` is two helper calls: `StringShim.Trim`, then
 `StringShim.ChangeCase`.
-For ID `bb3973e9` the two possibilities are:
-
-  ID fed to the hash   Code
-  -------------------- ------------
-  `bb3973e9` (lower)   `B7FE20E7`
-  `BB3973E9` (upper)   `4E5D2D38`
-
-To settle it, open `68399319.2B2F8027` in dnSpy and see whether it calls
-`ToUpperInvariant` or `ToLowerInvariant`. For the failure ID `00000000`
-case does not matter and the code is `71639A85`.
 
 ------------------------------------------------------------------------
 
