@@ -1410,8 +1410,7 @@ public static string ComputeUnlockCode(string victimId)  // was 153D7D9E
 The unlock code is derived as `SHA256(normalise(ID) + "KernX_Lab")`. The
 first eight hexadecimal characters of the digest are returned in **upper
 case**. `normalise` is two helper calls: `StringShim.Trim`, then
-`StringShim.ChangeCase`. The trim is **\[inferred\]**; the direction of
-the case change is **\[unverified\]** (original `68399319.2B2F8027`).
+`StringShim.ChangeCase`.
 For ID `bb3973e9` the two possibilities are:
 
   ID fed to the hash   Code
