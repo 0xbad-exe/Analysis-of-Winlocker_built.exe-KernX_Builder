@@ -1756,21 +1756,6 @@ private static void LinkOrCopySelf(string sourcePath, string targetDirectory, st
 }
 ```
 
-  -----------------------------------------------------------------------------------------
-  Resource                          Dropped as
-  --------------------------------- -------------------------------------------------------
-  `...Payload.launcher.exe`         `C:\ProgramData\Microsoft\Windows\WinHost\winsvc.exe`
-
-  `...Payload.watchdog.exe`         `...\WinHost\winhostctl.exe`
-
-  `...Payload.watchdog2.exe`        `...\WinHost\winhostmon.exe`
-
-  the locker                        `...\WinHost\winhost.exe`,
-                                    `C:\ProgramData\Microsoft\Windows\winhost.exe`,
-                                    `C:\Windows\Temp\winhostsvc.exe`, all-users Startup
-                                    `winhost.exe`
-  -----------------------------------------------------------------------------------------
-
 ### 5.2 Autoruns
 
 During normal startup, the malware installs a scheduled task, a Windows
