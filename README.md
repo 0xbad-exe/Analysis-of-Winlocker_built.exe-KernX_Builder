@@ -1654,10 +1654,7 @@ internal const string WatchdogProcessName = "winhostctl";  // was 88266F12
 `DropFiles()` creates several copies of the locker and extracts three
 additional payloads from assembly manifest resources. Their resource
 names are `Winlocker___2_Kernx_.Payload.launcher.exe`,
-`...watchdog.exe`, and `...watchdog2.exe`. The supplied code does not
-establish which assembly contains these resources. The hidden container
-`B5357722` (0x8ea00 bytes, approximately 570 KiB) is a possible source,
-but this remains **\[unverified\]**:
+`...watchdog.exe`, and `...watchdog2.exe` (not been examined). 
 
 ``` csharp
 public static void DropFiles()  // was BD2E3095
