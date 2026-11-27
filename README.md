@@ -1582,8 +1582,7 @@ attempts to remove the read-only attribute. It then calls
 original and deleting the temporary file if replacement fails. The
 original file's previous data may remain recoverable from unallocated
 space, depending on the filesystem, storage device, and subsequent disk
-activity. This recovery possibility follows from the API's behavior and
-is **\[inferred, not demonstrated by this code\]**:
+activity.
 
 ``` csharp
 private static void ReplaceOriginal(string tempPath, string originalPath)  // was 27A1B281
