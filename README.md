@@ -1610,17 +1610,6 @@ private static void ReplaceOriginal(string tempPath, string originalPath)  // wa
 }
 ```
 
-File layout produced by `EncryptFile`:
-
-  Offset   Size   Content
-  -------- ------ --------------------
-  0        4      ASCII `WLKR`
-  4        16     random IV
-  20       n      AES-256-CBC, PKCS7
-
-Encrypted size = `20 + 16 * (floor(n / 16) + 1)`. Names and extensions
-are unchanged.
-
 ------------------------------------------------------------------------
 
 ## 5. `Persistence` (was `8618DB89`) - install and removal of autoruns
