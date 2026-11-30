@@ -1,0 +1,128 @@
+using System;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+
+// Token: 0x02000004 RID: 4
+internal static class FF076310
+{
+	// Token: 0x0600001B RID: 27
+	[DllImport("user32.dll", CharSet = CharSet.Auto, EntryPoint = "SetWindowsHookEx", SetLastError = true)]
+	private static extern IntPtr B2AFE6A1(int 0C0D588C, FF076310.4B859C2E BA88DE35, IntPtr F3BAE706, uint 15B38E31);
+
+	// Token: 0x0600001C RID: 28
+	[DllImport("user32.dll", CharSet = CharSet.Auto, EntryPoint = "UnhookWindowsHookEx", SetLastError = true)]
+	[return: MarshalAs(UnmanagedType.Bool)]
+	private static extern bool 98BB2703(IntPtr ED04C188);
+
+	// Token: 0x0600001D RID: 29
+	[DllImport("user32.dll", CharSet = CharSet.Auto, EntryPoint = "CallNextHookEx", SetLastError = true)]
+	private static extern IntPtr 9B27D12E(IntPtr 0714F785, int 68BEC300, IntPtr 44292417, IntPtr 1B9FE489);
+
+	// Token: 0x0600001E RID: 30
+	[DllImport("kernel32.dll", CharSet = CharSet.Auto, EntryPoint = "GetModuleHandle", SetLastError = true)]
+	private static extern IntPtr 5D1B9A1D(string 092FE731);
+
+	// Token: 0x0600001F RID: 31 RVA: 0x0016D998 File Offset: 0x0016BD98
+	public static void 6EB74C3F()
+	{
+		if (B2817098.EA8B43AF[41](FF076310.430B8280, B2817098.EA8B43AF[243]()))
+		{
+			return;
+		}
+		try
+		{
+			FF076310.430B8280 = FF076310.4B3CD112(FF076310.5A185D10);
+		}
+		catch (Exception ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("keyboard hook failed: ", B2817098.EA8B43AF[228](ex)));
+		}
+	}
+
+	// Token: 0x06000020 RID: 32 RVA: 0x0016BB48 File Offset: 0x00169F48
+	public static void 8BAA6FAF()
+	{
+		if (B2817098.EA8B43AF[165](FF076310.430B8280, B2817098.EA8B43AF[243]()))
+		{
+			return;
+		}
+		FF076310.98BB2703(FF076310.430B8280);
+		FF076310.430B8280 = B2817098.EA8B43AF[243]();
+	}
+
+	// Token: 0x06000021 RID: 33 RVA: 0x0016DA34 File Offset: 0x0016BE34
+	private static IntPtr 4B3CD112(FF076310.4B859C2E CF968FAE)
+	{
+		IntPtr intPtr;
+		using (Process process = B2817098.EA8B43AF[363]())
+		{
+			using (ProcessModule processModule = B2817098.EA8B43AF[397](process))
+			{
+				intPtr = FF076310.B2AFE6A1(13, CF968FAE, FF076310.5D1B9A1D((processModule != null) ? 379B2E3A.B293BF9F(processModule) : null), 0U);
+			}
+		}
+		return intPtr;
+	}
+
+	// Token: 0x06000022 RID: 34 RVA: 0x0016DADC File Offset: 0x0016BEDC
+	private static IntPtr C000B694(int FBA0CBBA, IntPtr 6E1AF912, IntPtr E39C7C28)
+	{
+		if (FBA0CBBA >= 0 && (B2817098.EA8B43AF[165](6E1AF912, B2817098.EA8B43AF[267](256)) || B2817098.EA8B43AF[165](6E1AF912, B2817098.EA8B43AF[267](260))) && FF076310.B897359E(EBB8BD39.2B07B036(E39C7C28)))
+		{
+			return B2817098.EA8B43AF[267](1);
+		}
+		return FF076310.9B27D12E(FF076310.430B8280, FBA0CBBA, 6E1AF912, E39C7C28);
+	}
+
+	// Token: 0x06000023 RID: 35 RVA: 0x0016DB78 File Offset: 0x0016BF78
+	private static bool B897359E(int 0BB0732E)
+	{
+		bool flag = (B2817098.EA8B43AF[235]() & Keys.Alt) > Keys.None;
+		bool flag2 = (B2817098.EA8B43AF[235]() & Keys.Control) > Keys.None;
+		return 0BB0732E == 16 || 0BB0732E == 160 || 0BB0732E == 161 || (0BB0732E == 91 || 0BB0732E == 92) || (0BB0732E == 9 && flag) || (0BB0732E == 115 && flag) || (0BB0732E == 27 && flag) || (0BB0732E == 27 && flag2);
+	}
+
+	// Token: 0x04000015 RID: 21
+	private const int CD18703F = 13;
+
+	// Token: 0x04000016 RID: 22
+	private const int D51A35B8 = 256;
+
+	// Token: 0x04000017 RID: 23
+	private const int 7C956630 = 260;
+
+	// Token: 0x04000018 RID: 24
+	private const int 0B9E9581 = 16;
+
+	// Token: 0x04000019 RID: 25
+	private const int 67B2DC93 = 160;
+
+	// Token: 0x0400001A RID: 26
+	private const int C2AB0686 = 161;
+
+	// Token: 0x0400001B RID: 27
+	private const int 6080BBAC = 9;
+
+	// Token: 0x0400001C RID: 28
+	private const int EDB979AB = 27;
+
+	// Token: 0x0400001D RID: 29
+	private const int 0C89CE29 = 91;
+
+	// Token: 0x0400001E RID: 30
+	private const int E436E9A7 = 92;
+
+	// Token: 0x0400001F RID: 31
+	private const int 8B0D37BC = 115;
+
+	// Token: 0x04000020 RID: 32
+	private static readonly FF076310.4B859C2E 5A185D10 = new FF076310.4B859C2E(FF076310.C000B694);
+
+	// Token: 0x04000021 RID: 33
+	private static IntPtr 430B8280 = B2817098.EA8B43AF[243]();
+
+	// Token: 0x02000005 RID: 5
+	// (Invoke) Token: 0x06000026 RID: 38
+	private delegate IntPtr 4B859C2E(int 940277AD, IntPtr 7FA0B73B, IntPtr 5B39C8B1);
+}

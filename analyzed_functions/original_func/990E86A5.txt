@@ -1,0 +1,16 @@
+using System;
+
+// Token: 0x02000252 RID: 594
+internal static class 990E86A5
+{
+	// Token: 0x060005E8 RID: 1512 RVA: 0x00168BD8 File Offset: 0x00166FD8
+	internal static bool CF1DAB88()
+	{
+		uint num = 3022931236U;
+		object[] ea8B43AF = B2817098.EA8B43AF;
+		num &= 1644351749U;
+		int num2 = (int)(num + 3757948914U);
+		num = 1554119338U + num;
+		return ea8B43AF[num2]();
+	}
+}

@@ -1,0 +1,346 @@
+using System;
+using System.Globalization;
+
+// Token: 0x0200000E RID: 14
+internal static class 7C8FFE37
+{
+	// Token: 0x06000054 RID: 84 RVA: 0x0016EA68 File Offset: 0x0016CE68
+	private static bool 46294D30()
+	{
+		try
+		{
+			object obj = B2817098.EA8B43AF[23]();
+			CultureInfo cultureInfo = ((obj != null) ? 0034EB1B.EFA8B636(obj) : null);
+			if (cultureInfo != null)
+			{
+				return B2817098.EA8B43AF[150](B2817098.EA8B43AF[413](cultureInfo), "ru", StringComparison.OrdinalIgnoreCase);
+			}
+		}
+		catch (Exception ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("layout detect failed: ", B2817098.EA8B43AF[228](ex)));
+		}
+		bool flag;
+		try
+		{
+			flag = B2817098.EA8B43AF[56](B2817098.EA8B43AF[413](B2817098.EA8B43AF[67]()), "ru");
+		}
+		catch (Exception ex2)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("culture detect failed: ", B2817098.EA8B43AF[228](ex2)));
+			flag = false;
+		}
+		return flag;
+	}
+
+	// Token: 0x17000006 RID: 6
+	// (get) Token: 0x06000055 RID: 85 RVA: 0x000021F2 File Offset: 0x000005F2
+	internal static string 41813A14
+	{
+		get
+		{
+			if (!7C8FFE37.B98F6515)
+			{
+				return "en";
+			}
+			return "ru";
+		}
+	}
+
+	// Token: 0x17000007 RID: 7
+	// (get) Token: 0x06000056 RID: 86 RVA: 0x00002206 File Offset: 0x00000606
+	internal static string 208572BE
+	{
+		get
+		{
+			return 7C8FFE37.47863415("Windows заблокирован. Все файлы зашифрованы.\r\nОбход невозможен: переустановка уничтожит файлы безвозвратно.\r\nНапишите в Telegram за кодом доступа.", "Windows is locked. All your files are encrypted.\r\nThere is no way around it: reinstalling destroys your files.\r\nContact us on Telegram to receive the access code.");
+		}
+	}
+
+	// Token: 0x17000008 RID: 8
+	// (get) Token: 0x06000057 RID: 87 RVA: 0x00002217 File Offset: 0x00000617
+	internal static string 38AE0DB4
+	{
+		get
+		{
+			return 7C8FFE37.47863415("Введите код для разблокировки:", "Enter the unlock code:");
+		}
+	}
+
+	// Token: 0x17000009 RID: 9
+	// (get) Token: 0x06000058 RID: 88 RVA: 0x00002228 File Offset: 0x00000628
+	internal static string B494571E
+	{
+		get
+		{
+			return 7C8FFE37.47863415("Ваши файлы заблокированы!", "Your files are locked!");
+		}
+	}
+
+	// Token: 0x1700000A RID: 10
+	// (get) Token: 0x06000059 RID: 89 RVA: 0x00002239 File Offset: 0x00000639
+	internal static string FA17A93B
+	{
+		get
+		{
+			return 7C8FFE37.47863415("Чтобы получить код, напишите:", "To get the code, contact:");
+		}
+	}
+
+	// Token: 0x1700000B RID: 11
+	// (get) Token: 0x0600005A RID: 90 RVA: 0x0000224A File Offset: 0x0000064A
+	internal static string D0BB7609
+	{
+		get
+		{
+			return 7C8FFE37.47863415("Ввод [ Enter ]", "Submit [ Enter ]");
+		}
+	}
+
+	// Token: 0x1700000C RID: 12
+	// (get) Token: 0x0600005B RID: 91 RVA: 0x0000225B File Offset: 0x0000065B
+	internal static string 52A20BB2
+	{
+		get
+		{
+			return 7C8FFE37.47863415("Расшифровка...", "Decrypting...");
+		}
+	}
+
+	// Token: 0x1700000D RID: 13
+	// (get) Token: 0x0600005C RID: 92 RVA: 0x0000226C File Offset: 0x0000066C
+	internal static string C02E0E2E
+	{
+		get
+		{
+			return 7C8FFE37.47863415("Последняя попытка исчерпана.", "This was your last attempt.");
+		}
+	}
+
+	// Token: 0x0600005D RID: 93 RVA: 0x0016EBA8 File Offset: 0x0016CFA8
+	internal static string 2B1AE1B1(int 712EC618)
+	{
+		string text = 7C8FFE37.47863415("Закрыть не получится. Осталось попыток: {0}", "It will not close. Attempts left: {0}");
+		string text2;
+		try
+		{
+			text2 = B2817098.EA8B43AF[436](text, 712EC618);
+		}
+		catch (FormatException ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("close-warning pattern invalid: ", B2817098.EA8B43AF[228](ex)));
+			text2 = text;
+		}
+		return text2;
+	}
+
+	// Token: 0x1700000E RID: 14
+	// (get) Token: 0x0600005E RID: 94 RVA: 0x0000227D File Offset: 0x0000067D
+	internal static string 80843703
+	{
+		get
+		{
+			return 7C8FFE37.47863415("Осталась одна попытка.", "One attempt left.");
+		}
+	}
+
+	// Token: 0x1700000F RID: 15
+	// (get) Token: 0x0600005F RID: 95 RVA: 0x0000228E File Offset: 0x0000068E
+	internal static string B7139032
+	{
+		get
+		{
+			return 7C8FFE37.47863415("Код принят. Система разблокирована.", "Code accepted. The system is unlocked.");
+		}
+	}
+
+	// Token: 0x06000060 RID: 96 RVA: 0x0016EC34 File Offset: 0x0016D034
+	internal static string 8DB3DC84(int 643B379B)
+	{
+		string text = 7C8FFE37.47863415("Неверный код. Осталось попыток: {0}", "Wrong code. Attempts left: {0}");
+		string text2;
+		try
+		{
+			text2 = B2817098.EA8B43AF[436](text, 643B379B);
+		}
+		catch (FormatException ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("wrong-code pattern invalid: ", B2817098.EA8B43AF[228](ex)));
+			text2 = text;
+		}
+		return text2;
+	}
+
+	// Token: 0x17000010 RID: 16
+	// (get) Token: 0x06000061 RID: 97 RVA: 0x0000229F File Offset: 0x0000069F
+	internal static string E91BF88D
+	{
+		get
+		{
+			if (!7C8FFE37.B98F6515)
+			{
+				return "Blocked";
+			}
+			return "Заблокировано";
+		}
+	}
+
+	// Token: 0x17000011 RID: 17
+	// (get) Token: 0x06000062 RID: 98 RVA: 0x000022B3 File Offset: 0x000006B3
+	internal static string 5C8972B3
+	{
+		get
+		{
+			if (!7C8FFE37.B98F6515)
+			{
+				return "Warning";
+			}
+			return "Внимание";
+		}
+	}
+
+	// Token: 0x17000012 RID: 18
+	// (get) Token: 0x06000063 RID: 99 RVA: 0x000022C7 File Offset: 0x000006C7
+	internal static string F58E4388
+	{
+		get
+		{
+			if (!7C8FFE37.B98F6515)
+			{
+				return "Error";
+			}
+			return "Ошибка";
+		}
+	}
+
+	// Token: 0x17000013 RID: 19
+	// (get) Token: 0x06000064 RID: 100 RVA: 0x000022DB File Offset: 0x000006DB
+	internal static string 7296A1B4
+	{
+		get
+		{
+			if (!7C8FFE37.B98F6515)
+			{
+				return "Final";
+			}
+			return "Финал";
+		}
+	}
+
+	// Token: 0x17000014 RID: 20
+	// (get) Token: 0x06000065 RID: 101 RVA: 0x000022EF File Offset: 0x000006EF
+	internal static string 0C263A30
+	{
+		get
+		{
+			if (!7C8FFE37.B98F6515)
+			{
+				return "Access granted";
+			}
+			return "Доступ разрешён";
+		}
+	}
+
+	// Token: 0x17000015 RID: 21
+	// (get) Token: 0x06000066 RID: 102 RVA: 0x00002303 File Offset: 0x00000703
+	internal static string A1929232
+	{
+		get
+		{
+			if (!7C8FFE37.B98F6515)
+			{
+				return "Startup error";
+			}
+			return "Ошибка запуска";
+		}
+	}
+
+	// Token: 0x06000067 RID: 103 RVA: 0x0016BDBC File Offset: 0x0016A1BC
+	internal static string 13044C10(string 2A89D7B8, string 8AAC602D)
+	{
+		if (!7C8FFE37.B98F6515)
+		{
+			return B2817098.EA8B43AF[7]("Startup failed.\n\n", 2A89D7B8, "\n\nLog: ", 8AAC602D);
+		}
+		return 9E032EB0.20BED427("Запуск прерван.\n\n", 2A89D7B8, "\n\nЛог: ", 8AAC602D);
+	}
+
+	// Token: 0x06000068 RID: 104 RVA: 0x00002343 File Offset: 0x00000743
+	private static string 47863415(string B09EA223, string 33894121)
+	{
+		if (!7C8FFE37.B98F6515)
+		{
+			return 33894121;
+		}
+		return B09EA223;
+	}
+
+	// Token: 0x0400005D RID: 93
+	private static readonly bool B98F6515 = 7C8FFE37.46294D30();
+
+	// Token: 0x0400005E RID: 94
+	private const string EB3C8FA7 = "Windows заблокирован. Все файлы зашифрованы.\r\nОбход невозможен: переустановка уничтожит файлы безвозвратно.\r\nНапишите в Telegram за кодом доступа.";
+
+	// Token: 0x0400005F RID: 95
+	private const string 4EBE372A = "Windows is locked. All your files are encrypted.\r\nThere is no way around it: reinstalling destroys your files.\r\nContact us on Telegram to receive the access code.";
+
+	// Token: 0x04000060 RID: 96
+	private const string C990D015 = "Ваши файлы заблокированы!";
+
+	// Token: 0x04000061 RID: 97
+	private const string 5212D8B7 = "Your files are locked!";
+
+	// Token: 0x04000062 RID: 98
+	private const string 32182907 = "Введите код для разблокировки:";
+
+	// Token: 0x04000063 RID: 99
+	private const string FFB06430 = "Enter the unlock code:";
+
+	// Token: 0x04000064 RID: 100
+	private const string C5BD5205 = "Чтобы получить код, напишите:";
+
+	// Token: 0x04000065 RID: 101
+	private const string 0B3C9FBE = "To get the code, contact:";
+
+	// Token: 0x04000066 RID: 102
+	private const string 6FA4143E = "Ввод [ Enter ]";
+
+	// Token: 0x04000067 RID: 103
+	private const string CE07F087 = "Submit [ Enter ]";
+
+	// Token: 0x04000068 RID: 104
+	private const string E0A0CD22 = "Расшифровка...";
+
+	// Token: 0x04000069 RID: 105
+	private const string 8F90EBB7 = "Decrypting...";
+
+	// Token: 0x0400006A RID: 106
+	private const string 29288EA1 = "Неверный код. Осталось попыток: {0}";
+
+	// Token: 0x0400006B RID: 107
+	private const string EE858A3A = "Wrong code. Attempts left: {0}";
+
+	// Token: 0x0400006C RID: 108
+	private const string 722BE39B = "Последняя попытка исчерпана.";
+
+	// Token: 0x0400006D RID: 109
+	private const string 6D03F809 = "This was your last attempt.";
+
+	// Token: 0x0400006E RID: 110
+	private const string D72E3029 = "Закрыть не получится. Осталось попыток: {0}";
+
+	// Token: 0x0400006F RID: 111
+	private const string 17BD0905 = "It will not close. Attempts left: {0}";
+
+	// Token: 0x04000070 RID: 112
+	private const string 618BB390 = "Осталась одна попытка.";
+
+	// Token: 0x04000071 RID: 113
+	private const string 52BA4A30 = "One attempt left.";
+
+	// Token: 0x04000072 RID: 114
+	private const string 22802B33 = "Код принят. Система разблокирована.";
+
+	// Token: 0x04000073 RID: 115
+	private const string C129B112 = "Code accepted. The system is unlocked.";
+}

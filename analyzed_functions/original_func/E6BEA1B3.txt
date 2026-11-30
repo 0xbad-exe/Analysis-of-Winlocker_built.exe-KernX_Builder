@@ -1,0 +1,305 @@
+using System;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using System.Windows.Forms;
+using Microsoft.Win32;
+
+// Token: 0x0200001E RID: 30
+public class E6BEA1B3 : IDisposable
+{
+	// Token: 0x14000001 RID: 1
+	// (add) Token: 0x06000105 RID: 261 RVA: 0x001768A0 File Offset: 0x00174CA0
+	// (remove) Token: 0x06000106 RID: 262 RVA: 0x001768E4 File Offset: 0x00174CE4
+	public event Action<string> 39A0513C
+	{
+		[CompilerGenerated]
+		add
+		{
+			Action<string> action = this.A02FC531;
+			Action<string> action2;
+			do
+			{
+				action2 = action;
+				Action<string> action3 = (Action<string>)B2817098.EA8B43AF[107](action2, value);
+				action = Interlocked.CompareExchange<Action<string>>(ref this.A02FC531, action3, action2);
+			}
+			while (action != action2);
+		}
+		[CompilerGenerated]
+		remove
+		{
+			Action<string> action = this.A02FC531;
+			Action<string> action2;
+			do
+			{
+				action2 = action;
+				Action<string> action3 = (Action<string>)B2817098.EA8B43AF[418](action2, value);
+				action = Interlocked.CompareExchange<Action<string>>(ref this.A02FC531, action3, action2);
+			}
+			while (action != action2);
+		}
+	}
+
+	// Token: 0x06000107 RID: 263 RVA: 0x0016C348 File Offset: 0x0016A748
+	public E6BEA1B3()
+	{
+		B2817098.EA8B43AF[324](this);
+		object obj = B2817098.EA8B43AF[221]();
+		56B36906.0DA7C496(obj, 1000);
+		this.0AAAF0A8 = obj;
+		B2817098.EA8B43AF[256](this.0AAAF0A8, B2817098.EA8B43AF[179](this, ldftn(990D56A1)));
+	}
+
+	// Token: 0x06000108 RID: 264 RVA: 0x00176928 File Offset: 0x00174D28
+	public void E40A6F0E(int CABCFC93)
+	{
+		if (CABCFC93 < 0)
+		{
+			CABCFC93 = 0;
+		}
+		int num = E6BEA1B3.F48731B6();
+		if (num > 0)
+		{
+			DateTime dateTime = B2817098.EA8B43AF[434]();
+			this.3A257DA1 = B2817098.EA8B43AF[283](ref dateTime, (double)num);
+		}
+		else
+		{
+			if (num == 0)
+			{
+				34A87DAD.AF09C221(B2817098.EA8B43AF[39]("countdown was expired — restarting from ", B2817098.EA8B43AF[362](ref CABCFC93), "h"));
+			}
+			DateTime dateTime = B2817098.EA8B43AF[434]();
+			this.3A257DA1 = B2817098.EA8B43AF[120](ref dateTime, (double)CABCFC93);
+			this.C4948C99();
+		}
+		Action<string> a02FC = this.A02FC531;
+		if (a02FC != null)
+		{
+			a02FC(E6BEA1B3.AC119A89(this.080B049A));
+		}
+		7625569C.E8B74BB0(this.0AAAF0A8);
+	}
+
+	// Token: 0x06000109 RID: 265 RVA: 0x0016C3B4 File Offset: 0x0016A7B4
+	public void D43B6630()
+	{
+		B2817098.EA8B43AF[87](this.0AAAF0A8);
+		this.C4948C99();
+	}
+
+	// Token: 0x0600010A RID: 266 RVA: 0x0016C3E0 File Offset: 0x0016A7E0
+	public void F505E613()
+	{
+		B2817098.EA8B43AF[87](this.0AAAF0A8);
+		E6BEA1B3.A419EF0F();
+	}
+
+	// Token: 0x0600010B RID: 267 RVA: 0x00176A14 File Offset: 0x00174E14
+	private static void A419EF0F()
+	{
+		try
+		{
+			B2817098.EA8B43AF[459](B2817098.EA8B43AF[28](), "Software\\Microsoft\\Windows\\CurrentVersion\\WinHost\\Countdown", false);
+		}
+		catch (Exception ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("countdown cleanup failed: ", B2817098.EA8B43AF[228](ex)));
+		}
+		E6BEA1B3.AAAF54A6();
+	}
+
+	// Token: 0x0600010C RID: 268 RVA: 0x00176AA0 File Offset: 0x00174EA0
+	private static void AAAF54A6()
+	{
+		try
+		{
+			B2817098.EA8B43AF[459](B2817098.EA8B43AF[28](), "Software\\KernX\\Countdown", false);
+		}
+		catch (Exception ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("legacy countdown cleanup failed: ", B2817098.EA8B43AF[228](ex)));
+		}
+		try
+		{
+			B2817098.EA8B43AF[459](B2817098.EA8B43AF[28](), "Software\\SystenKernX", false);
+		}
+		catch (Exception ex2)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("legacy countdown cleanup failed: ", B2817098.EA8B43AF[228](ex2)));
+		}
+	}
+
+	// Token: 0x0600010D RID: 269 RVA: 0x0016C408 File Offset: 0x0016A808
+	public void Dispose()
+	{
+		B2817098.EA8B43AF[87](this.0AAAF0A8);
+		B2817098.EA8B43AF[68](this.0AAAF0A8);
+	}
+
+	// Token: 0x17000019 RID: 25
+	// (get) Token: 0x0600010E RID: 270 RVA: 0x00176B9C File Offset: 0x00174F9C
+	private TimeSpan 080B049A
+	{
+		get
+		{
+			TimeSpan timeSpan = B2817098.EA8B43AF[388](this.3A257DA1, B2817098.EA8B43AF[434]());
+			if (!B2817098.EA8B43AF[445](timeSpan, B2817098.EA8B43AF[96]()))
+			{
+				return B2817098.EA8B43AF[96]();
+			}
+			return timeSpan;
+		}
+	}
+
+	// Token: 0x0600010F RID: 271 RVA: 0x00176C08 File Offset: 0x00175008
+	private static string AC119A89(TimeSpan EB3795B9)
+	{
+		if (B2817098.EA8B43AF[209](EB3795B9, B2817098.EA8B43AF[96]()))
+		{
+			EB3795B9 = B2817098.EA8B43AF[96]();
+		}
+		return F93EA1A9.4935D726("{0:D2}:{1:D2}:{2:D2}", (int)B2817098.EA8B43AF[457](ref EB3795B9), B2817098.EA8B43AF[129](ref EB3795B9), B2817098.EA8B43AF[132](ref EB3795B9));
+	}
+
+	// Token: 0x06000110 RID: 272 RVA: 0x00176CA0 File Offset: 0x001750A0
+	private void C4948C99()
+	{
+		TimeSpan timeSpan = this.080B049A;
+		E6BEA1B3.11BB483B((int)B2817098.EA8B43AF[450](ref timeSpan));
+	}
+
+	// Token: 0x06000111 RID: 273 RVA: 0x00176CCC File Offset: 0x001750CC
+	private static void 11BB483B(int E416BDAD)
+	{
+		try
+		{
+			if (E416BDAD < 0)
+			{
+				E416BDAD = 0;
+			}
+			using (RegistryKey registryKey = 94A5A99B.2A889AA4(F7A598AD.EF2E72A0(), "Software\\Microsoft\\Windows\\CurrentVersion\\WinHost\\Countdown"))
+			{
+				if (registryKey != null)
+				{
+					B2817098.EA8B43AF[83](registryKey, "SecondsLeft", E416BDAD, RegistryValueKind.DWord);
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("countdown save failed: ", B2817098.EA8B43AF[228](ex)));
+		}
+	}
+
+	// Token: 0x06000112 RID: 274 RVA: 0x0000922C File Offset: 0x0000762C
+	private static int F48731B6()
+	{
+		int num = E6BEA1B3.BFA77E81("Software\\Microsoft\\Windows\\CurrentVersion\\WinHost\\Countdown", "SecondsLeft");
+		if (num != -1)
+		{
+			return num;
+		}
+		num = E6BEA1B3.BFA77E81("Software\\KernX\\Countdown", "SecondsLeft");
+		if (num == -1)
+		{
+			num = E6BEA1B3.BFA77E81("Software\\SystenKernX", "CountdownSeconds");
+		}
+		if (num != -1)
+		{
+			E6BEA1B3.11BB483B(num);
+			E6BEA1B3.AAAF54A6();
+		}
+		return num;
+	}
+
+	// Token: 0x06000113 RID: 275 RVA: 0x00176D94 File Offset: 0x00175194
+	private static int BFA77E81(string 49344F9F, string E71E2112)
+	{
+		try
+		{
+			using (RegistryKey registryKey = B2817098.EA8B43AF[134](B2817098.EA8B43AF[28](), 49344F9F))
+			{
+				object obj = ((registryKey != null) ? 539FAA0F.EEA39C1D(registryKey, E71E2112) : null);
+				if (obj == null)
+				{
+					return -1;
+				}
+				int num;
+				if (BCAECF25.A9ACF993(2033ED0F.D98E3700(obj), ref num) && num >= 0)
+				{
+					return num;
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("countdown read failed: ", B2817098.EA8B43AF[228](ex)));
+		}
+		return -1;
+	}
+
+	// Token: 0x06000114 RID: 276 RVA: 0x00176E88 File Offset: 0x00175288
+	private void 990D56A1(object 622EE1A1, EventArgs 2EB68A11)
+	{
+		TimeSpan timeSpan = this.080B049A;
+		Action<string> a02FC = this.A02FC531;
+		if (a02FC != null)
+		{
+			a02FC(E6BEA1B3.AC119A89(timeSpan));
+		}
+		int num = this.7189B0A6 + 1;
+		this.7189B0A6 = num;
+		if (num >= 15)
+		{
+			this.7189B0A6 = 0;
+			this.C4948C99();
+		}
+		if (143B162C.55197C8C(timeSpan, B2817098.EA8B43AF[96]()) && !this.2D3ABB2D)
+		{
+			this.2D3ABB2D = true;
+			B2817098.EA8B43AF[87](this.0AAAF0A8);
+			65842B2D.E29FDA2B();
+		}
+	}
+
+	// Token: 0x04000108 RID: 264
+	private const string 0308C1A8 = "Software\\Microsoft\\Windows\\CurrentVersion\\WinHost\\Countdown";
+
+	// Token: 0x04000109 RID: 265
+	private const string E598D7AE = "SecondsLeft";
+
+	// Token: 0x0400010A RID: 266
+	private const string B3160E9B = "Software\\KernX\\Countdown";
+
+	// Token: 0x0400010B RID: 267
+	private const string A3141FBE = "Software\\SystenKernX";
+
+	// Token: 0x0400010C RID: 268
+	private const string CA943382 = "CountdownSeconds";
+
+	// Token: 0x0400010D RID: 269
+	private const int C9BD659D = -1;
+
+	// Token: 0x0400010E RID: 270
+	private const int 7D01F703 = 1000;
+
+	// Token: 0x0400010F RID: 271
+	private const int B31A7931 = 15;
+
+	// Token: 0x04000110 RID: 272
+	private readonly global::System.Windows.Forms.Timer 0AAAF0A8;
+
+	// Token: 0x04000111 RID: 273
+	private DateTime 3A257DA1;
+
+	// Token: 0x04000112 RID: 274
+	private bool 2D3ABB2D;
+
+	// Token: 0x04000113 RID: 275
+	private int 7189B0A6;
+
+	// Token: 0x04000114 RID: 276
+	[CompilerGenerated]
+	private Action<string> A02FC531;
+}

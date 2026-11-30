@@ -1,0 +1,355 @@
+using System;
+using System.Collections.Generic;
+using System.Management;
+using System.Security.Cryptography;
+using Microsoft.Win32;
+
+// Token: 0x02000003 RID: 3
+public static class 1DAEE91E
+{
+	// Token: 0x17000001 RID: 1
+	// (get) Token: 0x0600000A RID: 10 RVA: 0x00002066 File Offset: 0x00000466
+	public static string 5E97EDA5
+	{
+		get
+		{
+			return "KernX_Lab";
+		}
+	}
+
+	// Token: 0x0600000B RID: 11 RVA: 0x0016CE90 File Offset: 0x0016B290
+	public static string C2B969AB()
+	{
+		string text2;
+		try
+		{
+			string text = 1DAEE91E.8BBBCA97();
+			if (1DAEE91E.29A6399E(text))
+			{
+				text2 = B2817098.EA8B43AF[296](text, B2817098.EA8B43AF[214]("HW:"));
+			}
+			else if (1DAEE91E.239665B3(text))
+			{
+				34A87DAD.AF09C221("hardware id: legacy value kept");
+				text2 = text;
+			}
+			else
+			{
+				string text3 = 1DAEE91E.A1AAAD0A();
+				if (text3 != null)
+				{
+					1DAEE91E.F80C1FBB(text3);
+					text2 = text3;
+				}
+				else
+				{
+					string text4 = 1DAEE91E.B0870514();
+					if (text4 != null)
+					{
+						34A87DAD.AF09C221("hardware id: WMI unavailable, MachineGuid used");
+						1DAEE91E.F80C1FBB(text4);
+						text2 = text4;
+					}
+					else
+					{
+						string text5 = 1DAEE91E.9A2DEA8F();
+						34A87DAD.AF09C221(B2817098.EA8B43AF[2]("hardware id: random fallback ", text5));
+						1DAEE91E.F80C1FBB(text5);
+						text2 = text5;
+					}
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("hardware id failed: ", B2817098.EA8B43AF[228](ex)));
+			text2 = "00000000";
+		}
+		return text2;
+	}
+
+	// Token: 0x0600000C RID: 12 RVA: 0x0016CFC0 File Offset: 0x0016B3C0
+	public static string 153D7D9E(string 54116CB1)
+	{
+		if (B2817098.EA8B43AF[109](54116CB1))
+		{
+			54116CB1 = "00000000";
+		}
+		string text = F624BC29.AF16DAB8(68399319.2B2F8027(66BFC9B4.6A19BD2A(54116CB1)), 1DAEE91E.5E97EDA5);
+		string text2;
+		using (SHA256 sha = B2817098.EA8B43AF[198]())
+		{
+			text2 = B2817098.EA8B43AF[332](B2817098.EA8B43AF[37](B2817098.EA8B43AF[428](B2817098.EA8B43AF[130](B2817098.EA8B43AF[429](sha, B2817098.EA8B43AF[305](B2817098.EA8B43AF[136](), text))), "-", ""), 0, 8));
+		}
+		return text2;
+	}
+
+	// Token: 0x0600000D RID: 13 RVA: 0x0016D0C0 File Offset: 0x0016B4C0
+	private static string A1AAAD0A()
+	{
+		List<string> list = new List<string>();
+		1DAEE91E.1638E1B5(list, 1DAEE91E.6F3C6727("SELECT ProcessorId FROM Win32_Processor", "ProcessorId"));
+		1DAEE91E.1638E1B5(list, 1DAEE91E.6F3C6727("SELECT SerialNumber FROM Win32_BaseBoard", "SerialNumber"));
+		1DAEE91E.1638E1B5(list, 1DAEE91E.6F3C6727("SELECT SerialNumber FROM Win32_BIOS", "SerialNumber"));
+		1DAEE91E.1638E1B5(list, 1DAEE91E.6F3C6727("SELECT UUID FROM Win32_ComputerSystemProduct", "UUID"));
+		1DAEE91E.1638E1B5(list, 1DAEE91E.7AA2C9B2());
+		if (list.Count == 0)
+		{
+			return null;
+		}
+		return 1DAEE91E.EB211810(55B64AB8.6A3AFB95("|", list));
+	}
+
+	// Token: 0x0600000E RID: 14 RVA: 0x0016D150 File Offset: 0x0016B550
+	private static string B0870514()
+	{
+		string text = 1DAEE91E.7AA2C9B2();
+		if (!1DAEE91E.C222B3A1(text))
+		{
+			return null;
+		}
+		return 1DAEE91E.EB211810(F624BC29.AF16DAB8("machine-guid|", text));
+	}
+
+	// Token: 0x0600000F RID: 15 RVA: 0x0016D180 File Offset: 0x0016B580
+	private static string 6F3C6727(string F0BF8C2C, string 43171632)
+	{
+		try
+		{
+			object obj = B2817098.EA8B43AF[387]("\\\\.\\root\\cimv2");
+			5CA22030.ED2A1E24(70199925.BB8D2936(obj), B2817098.EA8B43AF[251](5.0));
+			ObjectQuery objectQuery = B2817098.EA8B43AF[431](F0BF8C2C);
+			object obj2 = B2817098.EA8B43AF[97]();
+			5CA22030.ED2A1E24(obj2, B2817098.EA8B43AF[251](5.0));
+			EnumerationOptions enumerationOptions = obj2;
+			using (ManagementObjectSearcher managementObjectSearcher = 36B28E25.87253602(obj, objectQuery, enumerationOptions))
+			{
+				using (ManagementObjectCollection managementObjectCollection = B2817098.EA8B43AF[314](managementObjectSearcher))
+				{
+					using (ManagementObjectCollection.ManagementObjectEnumerator managementObjectEnumerator = B2817098.EA8B43AF[50](managementObjectCollection))
+					{
+						while (managementObjectEnumerator.MoveNext())
+						{
+							ManagementBaseObject managementBaseObject = managementObjectEnumerator.Current;
+							ManagementObject managementObject = (ManagementObject)managementBaseObject;
+							using (managementObject)
+							{
+								object obj3 = B2817098.EA8B43AF[190](managementObject, 43171632);
+								string text = ((obj3 == null) ? null : B2817098.EA8B43AF[178](B2817098.EA8B43AF[437](obj3)));
+								if (1DAEE91E.C222B3A1(text))
+								{
+									return text;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[7]("wmi ", 43171632, " failed: ", B2817098.EA8B43AF[228](ex)));
+		}
+		return null;
+	}
+
+	// Token: 0x06000010 RID: 16 RVA: 0x0016D3C0 File Offset: 0x0016B7C0
+	private static string 7AA2C9B2()
+	{
+		string text;
+		try
+		{
+			using (RegistryKey registryKey = B2817098.EA8B43AF[125](RegistryHive.LocalMachine, RegistryView.Registry64))
+			{
+				using (RegistryKey registryKey2 = B2817098.EA8B43AF[134](registryKey, "SOFTWARE\\Microsoft\\Cryptography"))
+				{
+					object obj = ((registryKey2 == null) ? null : B2817098.EA8B43AF[272](registryKey2, "MachineGuid"));
+					text = ((obj == null) ? null : B2817098.EA8B43AF[178](B2817098.EA8B43AF[437](obj)));
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("machine guid read failed: ", B2817098.EA8B43AF[228](ex)));
+			text = null;
+		}
+		return text;
+	}
+
+	// Token: 0x06000011 RID: 17 RVA: 0x0016BA88 File Offset: 0x00169E88
+	private static void 1638E1B5(List<string> D5221A03, string 310ADD11)
+	{
+		if (!1DAEE91E.C222B3A1(310ADD11))
+		{
+			return;
+		}
+		D5221A03.Add(B2817098.EA8B43AF[385](B2817098.EA8B43AF[178](310ADD11)));
+	}
+
+	// Token: 0x06000012 RID: 18 RVA: 0x0016D4F4 File Offset: 0x0016B8F4
+	private static bool C222B3A1(string C62BA734)
+	{
+		if (B2817098.EA8B43AF[109](C62BA734))
+		{
+			return false;
+		}
+		string text = 66BFC9B4.6A19BD2A(C62BA734);
+		if (B2817098.EA8B43AF[215](text) < 4)
+		{
+			return false;
+		}
+		if (1DAEE91E.B3A09CBC.Contains(text))
+		{
+			return false;
+		}
+		bool flag = false;
+		string text2 = text;
+		for (int i = 0; i < B2817098.EA8B43AF[215](text2); i++)
+		{
+			char c = FA9D1939.DC0D5CAB(text2, i);
+			if (c != '0' && c != 'F' && c != 'f' && c != '-' && c != ' ')
+			{
+				flag = true;
+				break;
+			}
+		}
+		return flag;
+	}
+
+	// Token: 0x06000013 RID: 19 RVA: 0x0016D5B0 File Offset: 0x0016B9B0
+	private static string EB211810(string 4F0D5E0F)
+	{
+		string text;
+		using (SHA256 sha = B2817098.EA8B43AF[198]())
+		{
+			text = B2817098.EA8B43AF[385](B2817098.EA8B43AF[428](B2817098.EA8B43AF[435](B2817098.EA8B43AF[429](sha, B2817098.EA8B43AF[305](B2817098.EA8B43AF[136](), 4F0D5E0F)), 0, 4), "-", ""));
+		}
+		return text;
+	}
+
+	// Token: 0x06000014 RID: 20 RVA: 0x0016D66C File Offset: 0x0016BA6C
+	private static string 9A2DEA8F()
+	{
+		byte[] array = new byte[4];
+		using (RandomNumberGenerator randomNumberGenerator = B2817098.EA8B43AF[175]())
+		{
+			B2817098.EA8B43AF[346](randomNumberGenerator, array);
+		}
+		return 1396B127.9D86DE91(1E2D5734.293ADA3A(1E1AB935.32A60891(array), "-", ""));
+	}
+
+	// Token: 0x06000015 RID: 21 RVA: 0x0016BAC8 File Offset: 0x00169EC8
+	private static bool 29A6399E(string 098F8A21)
+	{
+		return !B2817098.EA8B43AF[115](098F8A21) && 4F9BC98F.C03CF9A2(098F8A21, "HW:", StringComparison.Ordinal) && 1DAEE91E.239665B3(73068417.6EAC8499(098F8A21, B2817098.EA8B43AF[214]("HW:")));
+	}
+
+	// Token: 0x06000016 RID: 22 RVA: 0x0016D6EC File Offset: 0x0016BAEC
+	private static bool 239665B3(string 1D28F1A3)
+	{
+		if (B2817098.EA8B43AF[115](1D28F1A3) || B2817098.EA8B43AF[215](1D28F1A3) != 8)
+		{
+			return false;
+		}
+		for (int i = 0; i < B2817098.EA8B43AF[215](1D28F1A3); i++)
+		{
+			char c = FA9D1939.DC0D5CAB(1D28F1A3, i);
+			if ((c < '0' || c > '9') && (c < 'a' || c > 'f') && (c < 'A' || c > 'F'))
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	// Token: 0x06000017 RID: 23 RVA: 0x0016D798 File Offset: 0x0016BB98
+	private static string 8BBBCA97()
+	{
+		string text = 75372EAF.1AB9F924(1DAEE91E.A7B53CA1);
+		if (!B2817098.EA8B43AF[115](text))
+		{
+			return text;
+		}
+		string text2 = 75372EAF.1AB9F924(1DAEE91E.EA880500);
+		if (B2817098.EA8B43AF[115](text2))
+		{
+			return B2817098.EA8B43AF[340]();
+		}
+		1DAEE91E.03B46801(text2);
+		34A87DAD.AF09C221("hardware id migrated from legacy path");
+		return text2;
+	}
+
+	// Token: 0x06000018 RID: 24 RVA: 0x0016BB20 File Offset: 0x00169F20
+	private static void F80C1FBB(string B589A816)
+	{
+		1DAEE91E.03B46801(B2817098.EA8B43AF[2]("HW:", B589A816));
+	}
+
+	// Token: 0x06000019 RID: 25 RVA: 0x0016D80C File Offset: 0x0016BC0C
+	private static void 03B46801(string 768DFB0B)
+	{
+		try
+		{
+			string text = B2817098.EA8B43AF[111](1DAEE91E.A7B53CA1);
+			if (!B2817098.EA8B43AF[115](text))
+			{
+				B2817098.EA8B43AF[260](text);
+			}
+		}
+		catch (Exception ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("hardware id directory failed: ", B2817098.EA8B43AF[228](ex)));
+		}
+		75372EAF.B1A20594(1DAEE91E.A7B53CA1, 768DFB0B);
+	}
+
+	// Token: 0x04000006 RID: 6
+	private const string 963D2B3D = "KernX_Lab";
+
+	// Token: 0x04000007 RID: 7
+	private static readonly string A7B53CA1 = "C:\\ProgramData\\Microsoft\\Windows\\WinHost\\sys_id.dat";
+
+	// Token: 0x04000008 RID: 8
+	private static readonly string EA880500 = "C:\\ProgramData\\KernX\\sys_id.dat";
+
+	// Token: 0x04000009 RID: 9
+	private const string 7325B72E = "HW:";
+
+	// Token: 0x0400000A RID: 10
+	private const int 1F1E1004 = 8;
+
+	// Token: 0x0400000B RID: 11
+	private const int 2E9C399A = 4;
+
+	// Token: 0x0400000C RID: 12
+	private const int 36BE3806 = 5;
+
+	// Token: 0x0400000D RID: 13
+	private const string 05886230 = "\\\\.\\root\\cimv2";
+
+	// Token: 0x0400000E RID: 14
+	private const string 4818E3A0 = "SELECT ProcessorId FROM Win32_Processor";
+
+	// Token: 0x0400000F RID: 15
+	private const string CE8016AA = "SELECT SerialNumber FROM Win32_BaseBoard";
+
+	// Token: 0x04000010 RID: 16
+	private const string 7627F305 = "SELECT SerialNumber FROM Win32_BIOS";
+
+	// Token: 0x04000011 RID: 17
+	private const string D8279504 = "SELECT UUID FROM Win32_ComputerSystemProduct";
+
+	// Token: 0x04000012 RID: 18
+	private const string 0BA766A1 = "SOFTWARE\\Microsoft\\Cryptography";
+
+	// Token: 0x04000013 RID: 19
+	private const string D03F2696 = "MachineGuid";
+
+	// Token: 0x04000014 RID: 20
+	private static readonly HashSet<string> B3A09CBC = new HashSet<string>(B2817098.EA8B43AF[102]())
+	{
+		"0", "none", "unknown", "default string", "to be filled by o.e.m.", "system serial number", "base board serial number", "not specified", "not applicable", "n/a",
+		"na", "oem", "chassis serial number", "asset tag"
+	};
+}

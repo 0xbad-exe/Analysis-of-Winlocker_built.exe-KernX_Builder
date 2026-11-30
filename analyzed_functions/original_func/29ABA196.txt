@@ -1,0 +1,157 @@
+using System;
+using System.Runtime.CompilerServices;
+using System.Windows.Forms;
+
+// Token: 0x0200001F RID: 31
+internal sealed class 29ABA196 : Form
+{
+	// Token: 0x06000115 RID: 277 RVA: 0x0016C444 File Offset: 0x0016A844
+	public 29ABA196()
+	{
+		B2817098.EA8B43AF[168](this);
+		B2817098.EA8B43AF[242](this, FormBorderStyle.None);
+		B2817098.EA8B43AF[319](this, FormStartPosition.Manual);
+		B2817098.EA8B43AF[293](this, false);
+		B2817098.EA8B43AF[210](this, B2817098.EA8B43AF[59]());
+		B2817098.EA8B43AF[223](this, true);
+		B2817098.EA8B43AF[294](this, B2817098.EA8B43AF[310](B2817098.EA8B43AF[76]()));
+	}
+
+	// Token: 0x1700001A RID: 26
+	// (get) Token: 0x06000116 RID: 278 RVA: 0x0000281F File Offset: 0x00000C1F
+	protected override bool 63889ABD
+	{
+		get
+		{
+			return true;
+		}
+	}
+
+	// Token: 0x1700001B RID: 27
+	// (get) Token: 0x06000117 RID: 279 RVA: 0x0016C4FC File Offset: 0x0016A8FC
+	protected override CreateParams E9837DB1
+	{
+		get
+		{
+			object obj = B2817098.EA8B43AF[91](this);
+			2C99AD35.D7810A38(obj, 29374191.29BFFA30(obj) | 134217728);
+			return obj;
+		}
+	}
+
+	// Token: 0x1700001C RID: 28
+	// (get) Token: 0x06000118 RID: 280 RVA: 0x00176F28 File Offset: 0x00175328
+	private bool 96BA3005
+	{
+		get
+		{
+			if (this.9726F435 == null)
+			{
+				return false;
+			}
+			bool flag;
+			try
+			{
+				flag = this.9726F435.ABBA2BAD;
+			}
+			catch (Exception ex)
+			{
+				34A87DAD.AF09C221(B2817098.EA8B43AF[2]("playState failed: ", B2817098.EA8B43AF[228](ex)));
+				flag = false;
+			}
+			return flag;
+		}
+	}
+
+	// Token: 0x06000119 RID: 281 RVA: 0x00176FA4 File Offset: 0x001753A4
+	private void 311F2AB6()
+	{
+		34A87DAD.4BAB3699("video player create begin");
+		CC87CC31 cc87CC = new CC87CC31();
+		D71C11AC.65069527(cc87CC, B2817098.EA8B43AF[59]());
+		02230CBD.94008FAC(cc87CC, DockStyle.Fill);
+		5B0B07AE.0316153F(cc87CC, "wmpPlayer");
+		80A69433.4B84132E(cc87CC, 0);
+		CC87CC31 cc87CC2 = cc87CC;
+		B2817098.EA8B43AF[118](this).Add(cc87CC2);
+		cc87CC2.C71E6D36();
+		this.9726F435 = cc87CC2;
+		34A87DAD.4BAB3699("video player created");
+	}
+
+	// Token: 0x0600011A RID: 282 RVA: 0x0016C52C File Offset: 0x0016A92C
+	protected override void OnShown(EventArgs F4B2A39A)
+	{
+		B2817098.EA8B43AF[64](this, F4B2A39A);
+		B2817098.EA8B43AF[93](this, B2817098.EA8B43AF[284](this, ldftn(75288F85)));
+	}
+
+	// Token: 0x0600011B RID: 283 RVA: 0x00177020 File Offset: 0x00175420
+	private void 75288F85()
+	{
+		29ABA196.F4B85E07 f4B85E;
+		f4B85E.1C81E3BA = B2817098.EA8B43AF[36]();
+		f4B85E.AE842A39 = this;
+		f4B85E.132B851D = -1;
+		f4B85E.1C81E3BA.Start<29ABA196.F4B85E07>(ref f4B85E);
+	}
+
+	// Token: 0x0600011C RID: 284 RVA: 0x00177064 File Offset: 0x00175464
+	private void 1523BC97()
+	{
+		try
+		{
+			this.9726F435.D80C3388();
+		}
+		catch (Exception ex)
+		{
+			34A87DAD.AF09C221(B2817098.EA8B43AF[2]("player settings failed: ", B2817098.EA8B43AF[228](ex)));
+		}
+	}
+
+	// Token: 0x0600011D RID: 285 RVA: 0x001770D0 File Offset: 0x001754D0
+	private void 262B373A()
+	{
+		if (this.8A1FC592 != null)
+		{
+			return;
+		}
+		object obj = B2817098.EA8B43AF[221]();
+		56B36906.0DA7C496(obj, 200);
+		this.8A1FC592 = obj;
+		B2817098.EA8B43AF[256](this.8A1FC592, B2817098.EA8B43AF[179](this, ldftn(04AE259D)));
+		B2817098.EA8B43AF[452](this.8A1FC592);
+	}
+
+	// Token: 0x0600011E RID: 286 RVA: 0x0016C574 File Offset: 0x0016A974
+	private void FD09D1A9()
+	{
+		if (!this.96BA3005)
+		{
+			return;
+		}
+		F1AA5221.5699A2A1(this.8A1FC592);
+		B2817098.EA8B43AF[68](this.8A1FC592);
+		this.8A1FC592 = null;
+		34A87DAD.4BAB3699("video playing");
+	}
+
+	// Token: 0x0600011F RID: 287 RVA: 0x0000288A File Offset: 0x00000C8A
+	[CompilerGenerated]
+	private void 04AE259D(object 7A3966BF, EventArgs 56B23C2F)
+	{
+		this.FD09D1A9();
+	}
+
+	// Token: 0x04000115 RID: 277
+	private const int 7FBCC78A = 134217728;
+
+	// Token: 0x04000116 RID: 278
+	private const int CA8FC420 = 200;
+
+	// Token: 0x04000117 RID: 279
+	private CC87CC31 9726F435;
+
+	// Token: 0x04000118 RID: 280
+	private Timer 8A1FC592;
+}
