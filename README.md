@@ -2443,9 +2443,7 @@ corresponds to function 5 in the `CTL_CODE` layout,
 `FSCTL_OPLOCK_BREAK_NOTIFY`; it is neither the unlock control code
 (`0x9001C`) nor the dismount control code (`0x90020`). This may be an
 implementation mistake **\[inferred\]**. Both calls are issued against a
-physical-disk handle, and their return values are ignored. Whether the
-subsequent 10 MiB write succeeds on a live system remains
-**\[unverified\]**; Windows may prevent raw writes to sectors belonging
+physical-disk handle, and their return values are ignored. Windows may prevent raw writes to sectors belonging
 to mounted volumes unless the relevant volume is locked or dismounted.
 
 **System-disk selection.** The routine follows a WMI association chain
