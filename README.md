@@ -2836,19 +2836,6 @@ logs `debugger attached — exit` and terminates through
 
 # IOCs
 
-## Quick facts
-
-| Item | Value |
-|------|-------|
-| Install directory | `C:\ProgramData\Microsoft\Windows\WinHost\` |
-| Service / task / Run value | `WinHostSvc` / `WindowsHostMaintenance` / `WinHostSvc` |
-| Mutex | `Global\WinHostSvc_Session` |
-| Encrypted-file marker | first 4 bytes `WLKR` (`57 4C 4B 52`) |
-| Victim ID file | `...\WinHost\sys_id.dat`, content `HW:` + 8 hex characters |
-| Countdown | 24 h, stored as remaining seconds in `HKCU\...\WinHost\Countdown\SecondsLeft` |
-| Operator handle / channel | `@AntiBurzui` / `t.me/KernX_Lab` |
-| Punishment | 10 MiB of zeros over the system disk, then `NtRaiseHardError` blue screen |
-
 Evidence tags: **[code]** = read directly in the decompiled code; **[inferred]** = deduced from context.
 
 ## File system
