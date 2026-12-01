@@ -3053,3 +3053,5 @@ The code is `SHA-256(ID + "KernX_Lab")`, first 8 hex characters, upper case. Whi
 
 - The 4th wrong code wipes the first 10 MiB of the disk and forces a blue screen. The 3rd attempt to close the window does the same. Two candidate codes fit inside the three safe attempts, but do not guess beyond them.
 - Image the disk first and work on the copy. Booting the original disk starts the locker again.
+- While using the code, wait little bit when you see decrypting phrase.
+- If you hit enter and nothing happen, take other code. It's mean that first is wrong.
