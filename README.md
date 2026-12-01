@@ -3050,14 +3050,14 @@ note: the 4th wrong code almost certainly triggers the disk wipe + forced BSOD -
 <img width="665" height="98" alt="Screenshot_267" src="https://github.com/user-attachments/assets/825a6aca-608f-4d47-a35f-dbcd503c6472" />
 </p>
 <p align="center">
-  Figure 3
+  Figure 8
 </p>
 
 <p align="center">
 <img width="803" height="473" alt="Screenshot_269" src="https://github.com/user-attachments/assets/7547edce-408a-4599-81aa-ac0cd2586eb7" />
 </p>
 <p align="center">
-  Figure 3
+  Figure 9
 </p>
 
 The code is `SHA-256(ID + "KernX_Lab")`, first 8 hex characters, upper case. Which letter case of the ID the locker hashes could not be settled from the decompiled code, so the tool prints both hashes: the first for the ID in upper case, the second in lower case. If both are the same (an ID with no letters) only one line is shown.
@@ -3118,7 +3118,7 @@ How it finds the volumes, in this order:
 <img width="697" height="641" alt="Screenshot_268" src="https://github.com/user-attachments/assets/e9f2f80c-7336-41a3-90ec-03298a944cef" />
 </p>
 <p align="center">
-  Figure 3
+  Figure 10
 </p>
 
 Only allocated, regular files are processed. Deleted entries and NTFS alternate data streams are skipped.
