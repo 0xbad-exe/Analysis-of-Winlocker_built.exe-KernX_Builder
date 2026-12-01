@@ -2942,3 +2942,19 @@ Evidence tags: **[code]** = read directly in the decompiled code; **[inferred]**
 | Process kills | `winhostctl` and `winhostmon` are killed on uninstall. |
 | Command lines | `sc.exe create/config/description/failure/start/stop/delete WinHostSvc ...`, `schtasks.exe /create /sc onlogon /tn "WindowsHostMaintenance" ...` |
 
+
+
+## Why Are You Still Reading This?
+
+At this point, that's a perfectly reasonable question. After all, going through these endless and rather boring lines of code might give you a psychological disorder — just like the one I probably developed while writing all of this.
+
+But let's get back to cybersecurity and, more importantly, mental health.
+
+I'd like to help people who have found themselves in an unpleasant situation: they've lost access to their valuable files and are now facing the choice of either accepting the loss or paying a ransom. Well, you don't have to do either.
+
+I've got a solution for you. For the low, low price of just $99.99, available this Friday only, you can get yourself a deal...
+
+Just kidding. Remember what I said about my psychological state?
+
+In all seriousness, I've written a decryptor in Python. You can find it in this repository. Let's take a look at how to use it and, more importantly, what it actually does.
+
