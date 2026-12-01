@@ -3055,3 +3055,100 @@ The code is `SHA-256(ID + "KernX_Lab")`, first 8 hex characters, upper case. Whi
 - Image the disk first and work on the copy. Booting the original disk starts the locker again.
 - While using the code, wait little bit when you see decrypting phrase.
 - If you hit enter and nothing happen, take other code. It's mean that first is wrong.
+
+### 2. Find encrypted files (`scan`)
+
+`scan` needs no ID and does not decrypt. It counts files that start with the `WLKR` header and lists leftover `*.wlkr.tmp` files.
+
+```bash
+python3 kernx_tool.py scan /mnt/evidence/Users
+python3 kernx_tool.py scan -v /mnt/evidence/Users
+python3 kernx_tool.py scan --image disk.dd --prefix Users/
+```
+
+### 3. Decrypt a folder or mounted volume
+
+Mount the image **read-only** (or point at a copy), then:
+
+```bash
+python3 kernx_tool.py decrypt --id bb3973e9 --out /cases/kernx/recovered /mnt/evidence/Users
+python3 kernx_tool.py decrypt --id sys_id.dat --out /cases/kernx/recovered -v /mnt/evidence
+```
+
+### 4. Decrypt straight from a disk image
+
+No mounting is needed. The Sleuth Kit reads the image and the tool streams each file through `icat`.
+
+```bash
+# raw / dd image (for example Tableau TX1 output), whole disk
+python3 kernx_tool.py scan    --image /cases/img/disk.dd
+python3 kernx_tool.py decrypt --id bb3973e9 --out /cases/kernx/recovered --image /cases/img/disk.dd
+
+# only user profiles
+python3 kernx_tool.py decrypt --id bb3973e9 --out /cases/kernx/recovered --image /cases/img/disk.dd --prefix Users/
+
+# E01 image
+python3 kernx_tool.py decrypt --id bb3973e9 --out /cases/kernx/recovered --image /cases/img/disk.E01
+
+# a known NTFS start sector, no detection
+python3 kernx_tool.py decrypt --id bb3973e9 --out /cases/kernx/recovered --image disk.dd --offset 1054720
+```
+
+How it finds the volumes, in this order:
+
+1. If `--offset` is given, it checks that there is an NTFS file system there and uses only that.
+2. Otherwise it reads the partition table with `mmls` and keeps every partition that `fsstat` reports as NTFS.
+3. If there is no table but the image starts with NTFS, it treats the image as one volume (a partition image).
+4. If that fails too and the image is **raw**, it scans the image for NTFS boot sectors (see the next section).
+
+Only allocated, regular files are processed. Deleted entries and NTFS alternate data streams are skipped.
+
+Limits of that scan:
+
+- A volume that starts at any other offset is not found. Find the start sector yourself and pass `--offset`.
+- A volume whose own boot sector fell inside the wiped 10 MiB is not found by this scan (the tool does not use NTFS's backup boot sector). On a typical Windows layout the first partitions (EFI, System Reserved, MSR, Recovery) sit in that area and the C: volume starts after it, but check your disk.
+- The scan reads the image file itself. It does not work through E01, VMDK or VHD, and for a split raw image it only covers the first segment. Use `--offset` for those, or first expose the image as one raw file (see below).
+
+## Which images it accepts
+
+The tool does not parse image formats itself. Everything goes through the Sleuth Kit, so the accepted formats are whatever your `mmls` / `fls` / `icat` can open.
+
+| Source | Works? | Notes |
+|--------|--------|-------|
+| **Raw / dd** (`.dd`, `.raw`, `.img`, `.bin`) | Yes | Full support, including the boot-sector scan when the table is wiped. Tableau TX1 "raw DD" output is this format. |
+| **Block device** (`/dev/sdX`, `/dev/nbd0`, `/dev/mapper/...`) | Yes | Treated as raw. Needs read permission (usually root). Use a hardware write blocker or a read-only attach. |
+| **E01 / EWF** | Yes, if your Sleuth Kit has libewf | Kali and Debian packages normally do. Check with `mmls -i list`. If the partition table was wiped, pass `--offset`. |
+| **Split raw** (`.001 .002 ...`, `.aa .ab ...`) | Probably | Give the first segment and the Sleuth Kit looks for the others. Confirm with `mmls` on your set before a long run. A wiped table needs `--offset`. |
+| **Segmented E01** (`.E01 .E02 ...`) | Yes, if libewf is present | Give the first segment. |
+| **VMDK, VHD** | If the build has libvmdk / libvhdi | Check `mmls -i list`. Pass `--imgtype vmdk` or `--imgtype vhd` if detection fails. A wiped table needs `--offset`. |
+| **AFF / AFD / AFM** | If the build has afflib | Same approach. |
+| **VHDX, QCOW2, VDI** and other formats the Sleuth Kit cannot read | Via qemu-nbd | `sudo modprobe nbd`, `sudo qemu-nbd -r -c /dev/nbd0 disk.qcow2`, then `--image /dev/nbd0`. `-r` attaches it read-only. (Not tested here.) |
+| **Any image through `ewfmount` / `xmount`** | Yes | These expose the image as one raw file (`ewf1`). Pass that file as `--image` and the boot-sector scan works too. |
+| **Mounted volume or extracted folder** | Yes | Folder mode, no Sleuth Kit needed. Mount read-only. |
+| **Single-partition image** | Yes | Treated as one volume starting at sector 0. |
+| **Whole-disk image** with MBR or GPT | Yes | Every NTFS partition is processed. |
+
+Not handled:
+
+- **File systems other than NTFS** (FAT, exFAT, ReFS, ext4, APFS ...). Only NTFS volumes are detected.
+- **Encrypted volumes** (BitLocker, VeraCrypt, LUKS). The Sleuth Kit does not see NTFS inside them. Unlock or decrypt first and pass that file as `--image`.
+- **Dynamic disks, Storage Spaces, RAID sets** that the partition table does not describe plainly.
+- **Memory dumps** and anything that is not a disk.
+
+## What the tool does and does not do
+
+- **Nothing is written to the source.** Folder mode only reads; image mode reads through `fls` and `icat`. Output lives under `--out`.
+- **Files are recovered as plaintext copies.** The original names and folders are kept, and `..` in a path is replaced by `_`.
+- **Timestamps are not restored.** Recovered files get the time of the decryption run, not the original modification times.
+- **Only files still present are recovered.** The locker replaces each original with the encrypted copy, which frees the original's disk clusters without wiping them. The plaintext may still be in unallocated space, and Volume Shadow Copies may hold earlier versions. This tool reads neither; use carving or shadow-copy tools for that.
+- **Exit status.** A run exits with 0 even if some files printed `FAIL`; read the summary lines. Fatal problems (bad ID, no key fits, missing tools, bad `--offset`) exit with 1 and a message.
+- **Speed.** In image mode every candidate file starts one `icat` process, so a large volume takes a while. Use `--prefix Users/` to limit the work.
+- **Disk space.** Plan for the total size of the recovered files on the `--out` drive.
+
+## Limitations
+
+- Written for the KernX format only: header `WLKR`, a 16-byte IV, AES-256-CBC with PKCS7, key `SHA-256(ID + "KernX_Salt_2026")`. Other locker families, or a build that changes the salts, will not match.
+- A file is only recognised by its `WLKR` header and a size that fits. A user file that happens to start with those four bytes and has a fitting size would be tried too and reported as `FAIL`.
+- NTFS only; images need the Sleuth Kit; see [Which images it accepts](#which-images-it-accepts).
+- No 4Kn-specific handling: the tool does not pass a sector-size option to the Sleuth Kit, and its boot-sector scan assumes 512-byte sectors. If detection fails on a 4K-native disk, find the volume start yourself and use `--offset`.
+- The case question for the unlock code is open (two candidate codes are printed try both).
