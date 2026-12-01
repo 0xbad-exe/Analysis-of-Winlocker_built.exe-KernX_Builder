@@ -3114,6 +3114,13 @@ How it finds the volumes, in this order:
 3. If there is no table but the image starts with NTFS, it treats the image as one volume (a partition image).
 4. If that fails too and the image is **raw**, it scans the image for NTFS boot sectors (see the next section).
 
+<p align="center">
+<img width="697" height="641" alt="Screenshot_268" src="https://github.com/user-attachments/assets/e9f2f80c-7336-41a3-90ec-03298a944cef" />
+</p>
+<p align="center">
+  Figure 3
+</p>
+
 Only allocated, regular files are processed. Deleted entries and NTFS alternate data streams are skipped.
 
 Limits of that scan:
