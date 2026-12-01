@@ -3033,3 +3033,23 @@ python3 kernx_tool.py decrypt --id <ID> --out <dir> --image <img> [--offset SECT
 | `--prefix P` | `scan`, `decrypt` | Image mode only. Only paths that start with `P`, for example `Users/`. Case-insensitive; paths are relative to the volume root, with no leading slash. |
 | `-v`, `--verbose` | `scan`, `decrypt` | `scan` lists every encrypted file; `decrypt` lists every file it recovered. |
 | `paths` | `scan`, `decrypt` | Files or folders to process (folder mode). |
+
+### 1. Unlock code (`code`)
+
+```bash
+python3 kernx_tool.py code bb3973e9
+```
+
+```
+ID           : bb3973e9
+unlock code  : 4E5D2D38
+if rejected  : B7FE20E7   (same ID hashed in the other case)
+note: the 4th wrong code almost certainly triggers the disk wipe + forced BSOD - stop after 3.
+```
+
+The code is `SHA-256(ID + "KernX_Lab")`, first 8 hex characters, upper case. Which letter case of the ID the locker hashes could not be settled from the decompiled code, so the tool prints both hashes: the first for the ID in upper case, the second in lower case. If both are the same (an ID with no letters) only one line is shown.
+
+**Read this before typing a code into the lock screen:**
+
+- The 4th wrong code wipes the first 10 MiB of the disk and forces a blue screen. The 3rd attempt to close the window does the same. Two candidate codes fit inside the three safe attempts, but do not guess beyond them.
+- Image the disk first and work on the copy. Booting the original disk starts the locker again.
