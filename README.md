@@ -2850,3 +2850,108 @@ logs `debugger attached — exit` and terminates through
 | Punishment | 10 MiB of zeros over the system disk, then `NtRaiseHardError` blue screen |
 
 Evidence tags: **[code]** = read directly in the decompiled code; **[inferred]** = deduced from context.
+
+## File system
+
+| Path | Role | Evidence |
+|------|------|----------|
+| `C:\ProgramData\Microsoft\Windows\WinHost\` | Install directory | [code] |
+| `C:\ProgramData\Microsoft\Windows\WinHost\winhost.exe` | Copy of the locker (service, task and Run target) | [code] |
+| `C:\ProgramData\Microsoft\Windows\WinHost\winsvc.exe` | Launcher payload (from resource `...Payload.launcher.exe`) | [code] |
+| `C:\ProgramData\Microsoft\Windows\WinHost\winhostctl.exe` | Watchdog payload (from resource `...Payload.watchdog.exe`) | [code] |
+| `C:\ProgramData\Microsoft\Windows\WinHost\winhostmon.exe` | Second watchdog payload (from resource `...Payload.watchdog2.exe`) | [code] |
+| `C:\ProgramData\Microsoft\Windows\WinHost\sys_id.dat` | Victim ID, 11 bytes: `HW:` + 8 hex characters | [code] |
+| `C:\ProgramData\Microsoft\Windows\winhost.exe` | Second copy of the locker (Active Setup #2, `WinHostAgent`) | [code] |
+| `C:\Windows\Temp\winhostsvc.exe` | Third copy (`RunOnce` `*!WinHostTemp`, `Windows\Load`) | [code] |
+| `C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp\winhost.exe` | Startup-folder copy | [code] |
+| `<original file name>.wlkr.tmp` | Temporary output of the encryptor; left behind next to the original if encryption was interrupted | [code] |
+
+## Processes and mutex
+
+| Type | Value | Notes |
+|------|-------|-------|
+| Process | `winhost` | The locker, started from the service, task, Run or Startup entries. |
+| Process | `winhostctl`, `winhostmon` | Watchdogs. The locker kills both by name on uninstall. |
+| Mutex | `Global\WinHostSvc_Session` | Created in the form constructor with two arguments and the result is not checked, so it is a marker other processes can look for, not a single-instance guard [inferred]. |
+| Command line | `winhost.exe --service` | The service's `binPath`. |
+
+## Persistence
+
+| Mechanism | Indicator | Data / notes | Evidence |
+|-----------|-----------|--------------|----------|
+| Service | `WinHostSvc` | Display name `Windows Host Service`, `binPath= "\"...\WinHost\winhost.exe\" --service"`, `start= auto`, `obj= LocalSystem`. Failure actions: restart after 5 s, three times, reset after 86400 s. Russian description: `Обеспечивает поддержку узловых процессов и системных компонентов Windows.` Created with `sc.exe` (`create`, `config`, `description`, `failure`, `start`). Only installed if `...\WinHost\winhost.exe` exists. | [code] |
+| Scheduled task | `WindowsHostMaintenance` | `schtasks /create /sc onlogon /tn "WindowsHostMaintenance" /tr "<winhost.exe>" /rl highest /f`. Normal boot only, not safe mode. | [code] |
+| Run (HKLM and HKCU) | `...\CurrentVersion\Run` → `WinHostSvc` | `"C:\ProgramData\Microsoft\Windows\WinHost\winhost.exe"` | [code] |
+| Run (HKLM) | `...\CurrentVersion\Run` → `WinHostAgent` | `"C:\ProgramData\Microsoft\Windows\winhost.exe"` | [code] |
+| RunOnce (HKLM) | `...\CurrentVersion\RunOnce` → `*!WinHostSvc` | `"...\WinHost\winhost.exe"`. The `*` makes it run in safe mode too. | [code] |
+| RunOnce (HKLM) | `...\CurrentVersion\RunOnce` → `*!WinHostTemp` | `"C:\Windows\Temp\winhostsvc.exe"` | [code] |
+| RunOnce (HKLM) | `*!WinHostCtl`, `*!WinHostMon` | The cleanup code removes these, but they are not written by the supplied classes; probably written by the watchdogs. | [inferred] |
+| Active Setup | `HKLM\SOFTWARE\Microsoft\Active Setup\Installed Components\{4A2CF1A3-BE45-4B1C-9E2D-6F1A2B3C4D5E}` | Default value `Windows Host Service`, `StubPath` = `"...\WinHost\winhost.exe"`, `Version` = `1,0,0,0` | [code] |
+| Active Setup | `...\Installed Components\{7F3C2D1A-8B4E-4F9C-A0D2-9E8D7C6B5A49}` | Default value `Windows Host Agent`, `StubPath` = `"C:\ProgramData\Microsoft\Windows\winhost.exe"`, `Version` = `1,0,0,0` | [code] |
+| Winlogon | `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon` → `AppSetup` | `...\WinHost\winhost.exe` is appended to the existing value, comma-separated (or set if empty). | [code] |
+| Windows Load | `HKCU\Software\Microsoft\Windows NT\CurrentVersion\Windows` → `Load` | `C:\Windows\Temp\winhostsvc.exe` | [code] |
+| Startup folder | all-users `Start Menu\Programs\StartUp\winhost.exe` | See [File system](#file-system). | [code] |
+
+## Registry state
+
+| Key | Value | Type | Content |
+|-----|-------|------|---------|
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\WinHost\Countdown` | `SecondsLeft` | DWORD | Remaining seconds of the 24 h countdown. Written every 15 s while the locker runs. Only the remaining time is stored, so the countdown only runs while the locker runs. |
+
+## Encrypted-file artefacts
+
+| Property | Value |
+|----------|-------|
+| Cipher | AES-256-CBC, PKCS7 padding |
+| Key | SHA-256 of `<victim ID as stored> + "KernX_Salt_2026"` (raw 32 bytes) |
+| Header | ASCII `WLKR` (`57 4C 4B 52`) |
+| Layout | `WLKR` (4 bytes) + random IV (16 bytes) + ciphertext |
+| Size | `20 + 16 * (floor(n / 16) + 1)` bytes for an `n`-byte original |
+| Names | File names and extensions are **not** changed. |
+| Already-encrypted test | file length ≥ 20 bytes and first 4 bytes equal `WLKR` |
+| Not encrypted | everything under `...\WinHost\`, the locker's own exe, `*.wlkr.tmp`, reparse points (junctions and symlinks are not followed), and one more excluded path set by the `Program` class (not supplied) |
+
+## Embedded resources and hard-coded strings
+
+| Type | Value | Notes |
+|------|-------|-------|
+| Resource name | `Winlocker___2_Kernx_.Payload.launcher.exe` | Dropped as `winsvc.exe`. |
+| Resource name | `Winlocker___2_Kernx_.Payload.watchdog.exe` | Dropped as `winhostctl.exe`. |
+| Resource name | `Winlocker___2_Kernx_.Payload.watchdog2.exe` | Dropped as `winhostmon.exe`. |
+| Unlock-code salt | `KernX_Lab` | Same in every build. |
+| Key salt | `KernX_Salt_2026` | Same in every build. |
+| Victim ID prefix | `HW:` | Prefix inside `sys_id.dat`. |
+| Failure ID | `00000000` | Returned when ID generation throws. |
+| Log string | `debugger attached — exit` | Note the em dash. |
+| Log string | `keyboard hook failed:` | |
+| Log string | `countdown was expired` | |
+| Log string | `video skipped (safe mode)`, `video skipped (previous crash)`, `video playing` | |
+
+## Lock-screen strings
+
+| English | Russian |
+|---------|---------|
+| `Your files are locked!` | `Ваши файлы заблокированы!` |
+| `Enter the unlock code:` | `Введите код для разблокировки:` |
+
+## Operator and contact
+
+| Type | Value | Notes |
+|------|-------|-------|
+| Telegram handle | `@AntiBurzui` | Shown on the lock screen. |
+| Telegram channel | `t.me/KernX_Lab` | Shown on the lock screen. Not a link here. |
+| Label | `(Telegram)` | Shown next to the channel. |
+
+## Behavioural indicators
+
+| Behaviour | Detail |
+|-----------|--------|
+| Raw disk write | Opens `\\.\PhysicalDriveN` (the disk holding `C:`, or disk `0` if the lookup fails) with read and write access, sends two `DeviceIoControl` calls, and writes **10 MiB of zeros** to it. Whether the write succeeds on a live system was not verified, because Windows normally blocks raw writes into mounted-volume sectors. |
+| Forced blue screen | `RtlAdjustPrivilege(19)` (`SeShutdownPrivilege`), then `NtRaiseHardError(0xC0000022, ..., 6)`. It runs after the `try/catch`, so it happens even if the wipe failed. |
+| Triggers | 4th wrong unlock code, 3rd attempt to close the window, countdown reaching zero. |
+| Keyboard hook | `WH_KEYBOARD_LL` (id 13) swallowing Shift, left and right Windows keys, Alt+Tab, Alt+F4, Alt+Esc and Ctrl+Esc. |
+| Windows | Full-screen top-most form, black forms on the other monitors, a Windows Media Player ActiveX window behind the form (skipped in safe mode or after an earlier crash). The z-order timer fires every 200 ms and the focus timer every 250 ms. |
+| Anti-analysis | `Debugger.IsAttached`-style check once in the form constructor, followed by `Environment.Exit(0)` **[inferred]**. Detects a managed debugger only. |
+| Process kills | `winhostctl` and `winhostmon` are killed on uninstall. |
+| Command lines | `sc.exe create/config/description/failure/start/stop/delete WinHostSvc ...`, `schtasks.exe /create /sc onlogon /tn "WindowsHostMaintenance" ...` |
+
