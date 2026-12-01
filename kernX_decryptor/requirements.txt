@@ -1,0 +1,10 @@
+# kernx_tool.py needs Python 3.7 or newer.
+# It needs ONE AES backend, only for the "decrypt" command ("code" and "scan" work without one).
+# The tool tries "cryptography" first and falls back to "pycryptodome".
+cryptography>=3.1
+
+# Alternative: use this line instead of the one above.
+# pycryptodome>=3.9
+
+# Image mode also needs the Sleuth Kit command-line tools (mmls, fsstat, fls, icat) on PATH.
+# They are not Python packages and cannot be installed with pip; see README_kernx_tool.md.
