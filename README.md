@@ -3007,4 +3007,29 @@ python3 -m pip install -r requirements.txt
    - `C:\ProgramData\KernX\sys_id.dat` (older builds)
 
 The tool accepts any of these spellings, upper or lower case: `bb3973e9`, `bb39-73e9`, `ID: bb39-73e9`, `HW:bb3973e9`, or a **path to the `sys_id.dat` file**.
+If the file is gone and the lock screen is not available, the ID can only be recomputed from the machine's hardware values; this tool does not do that.
 
+## Usage
+
+```
+python3 kernx_tool.py code    <ID>
+python3 kernx_tool.py scan    <file-or-folder> [...]
+python3 kernx_tool.py decrypt --id <ID> --out <dir> <file-or-folder> [...]
+
+python3 kernx_tool.py scan    --image <img> [--offset SECTORS] [--imgtype T] [--prefix Users/]
+python3 kernx_tool.py decrypt --id <ID> --out <dir> --image <img> [--offset SECTORS] [--imgtype T] [--prefix Users/]
+```
+
+### Options
+
+| Option | Commands | Meaning |
+|--------|----------|---------|
+| `--id ID` | `decrypt` | The victim ID (any spelling above, or the path to `sys_id.dat`). Required. |
+| `--out DIR` | `decrypt` | Where plaintext is written. Required. Must be on a **different** drive than the evidence and must not contain the image. |
+| `--force` | `decrypt` | Overwrite files that already exist in `--out`. Without it they are skipped, so a run can be repeated or resumed. |
+| `--image IMG` | `scan`, `decrypt` | A disk image or block device, read through the Sleuth Kit. Without it the positional paths are used. |
+| `--offset N` | `scan`, `decrypt` | Sector where the NTFS volume starts (the number `mmls` shows). Skips partition detection. Needed when the partition table is gone and automatic detection fails. |
+| `--imgtype T` | `scan`, `decrypt` | Sleuth Kit image type passed as `-i` (`raw`, `ewf`, `vmdk`, `vhd`, ...). Normally detected automatically. |
+| `--prefix P` | `scan`, `decrypt` | Image mode only. Only paths that start with `P`, for example `Users/`. Case-insensitive; paths are relative to the volume root, with no leading slash. |
+| `-v`, `--verbose` | `scan`, `decrypt` | `scan` lists every encrypted file; `decrypt` lists every file it recovered. |
+| `paths` | `scan`, `decrypt` | Files or folders to process (folder mode). |
