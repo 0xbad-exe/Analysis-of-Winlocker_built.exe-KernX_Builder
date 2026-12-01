@@ -3046,14 +3046,14 @@ unlock code  : 4E5D2D38
 if rejected  : B7FE20E7   (same ID hashed in the other case)
 note: the 4th wrong code almost certainly triggers the disk wipe + forced BSOD - stop after 3.
 ```
-<p>
+<p align="center">
 <img width="665" height="98" alt="Screenshot_267" src="https://github.com/user-attachments/assets/825a6aca-608f-4d47-a35f-dbcd503c6472" />
 </p>
 <p align="center">
   Figure 3
 </p>
 
-<p>
+<p align="center">
 <img width="803" height="473" alt="Screenshot_269" src="https://github.com/user-attachments/assets/7547edce-408a-4599-81aa-ac0cd2586eb7" />
 </p>
 <p align="center">
