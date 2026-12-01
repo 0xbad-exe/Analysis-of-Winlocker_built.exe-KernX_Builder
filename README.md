@@ -2958,3 +2958,53 @@ Just kidding. Remember what I said about my psychological state?
 
 In all seriousness, I've written a decryptor in Python. You can find it in this repository. Let's take a look at how to use it and, more importantly, what it actually does.
 
+# kernx_tool.py - KernX unlock-code generator and file decryptor
+
+Recovers files encrypted by the **"Winlocker (#2 Kernx)" / KernX** locker and computes the on-screen unlock code. It works on folders, mounted volumes and forensic disk images, and it never writes to the source: recovered plaintext goes to a separate `--out` folder with the original folder structure.
+
+## Installation
+
+### Kali / Debian / Ubuntu
+
+```bash
+sudo apt update
+sudo apt install python3 python3-cryptography sleuthkit
+python3 kernx_tool.py --help
+```
+
+If you prefer a virtual environment (needed when pip refuses to install system-wide with an "externally managed environment" error):
+
+```bash
+sudo apt install python3 python3-venv sleuthkit
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python kernx_tool.py --help
+```
+
+### Windows
+
+1. Install Python 3.7+ from python.org and tick "Add python.exe to PATH".
+2. In PowerShell, in the folder with the script:
+
+```powershell
+py -m pip install -r requirements.txt
+py kernx_tool.py --help
+```
+
+### macOS
+
+```bash
+brew install python sleuthkit
+python3 -m pip install -r requirements.txt
+```
+
+## What you need before you start: the ID
+
+1. **The lock screen** shows `ID: xxxx-xxxx`.
+2. **`sys_id.dat`** holds `HW:xxxxxxxx`:
+   - `C:\ProgramData\Microsoft\Windows\WinHost\sys_id.dat` (current builds)
+   - `C:\ProgramData\KernX\sys_id.dat` (older builds)
+
+The tool accepts any of these spellings, upper or lower case: `bb3973e9`, `bb39-73e9`, `ID: bb39-73e9`, `HW:bb3973e9`, or a **path to the `sys_id.dat` file**.
+
