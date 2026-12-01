@@ -3172,3 +3172,76 @@ Not handled:
 - NTFS only; images need the Sleuth Kit; see [Which images it accepts](#which-images-it-accepts).
 - No 4Kn-specific handling: the tool does not pass a sector-size option to the Sleuth Kit, and its boot-sector scan assumes 512-byte sectors. If detection fails on a 4K-native disk, find the volume start yourself and use `--offset`.
 - The case question for the unlock code is open (two candidate codes are printed try both).
+
+
+
+## Final Thoughts
+
+We're coming to the end of this research, and I'd like to share a few thoughts about the work.
+
+It was an interesting experience to take this piece of software apart, bit by bit. Sometimes frustrating, but mostly interesting and exciting. It was fun to peel back the layers of VMProtect's mystery and spend countless hours trying to decrypt those mangled files until everything finally worked.
+
+Feel free to use or improve the decryption tool, and make use of the YARA rules if you find them useful.
+
+Now, let's finally answer the questions that have been hanging in the air since the very beginning (although I'm not sure you still remember what started all of this).
+
+So, this is not some all-powerful zero-day exploit for Telegram, nor is it a stealthy, previously unknown RCE. It's just a ransomware sample with a cool appearance.
+
+I wouldn't call it a perfect example of ransomware, either. It's relatively easy to reverse engineer, largely thanks to the programming language it was written in. Reverse engineering a C# application is pure joy. You don't have to spend hours digging through assembly, jumping back and forth in a debugger, and trying to make sense of disassembled instructions. The decompiled source code gives you a much clearer starting point.
+
+After the analysis, I can point out several weaknesses in this ransomware.
+
+### 1. Cryptography
+
+First of all, the cryptography is its weakest spot.
+
+The file-encryption key can be recomputed using information available on the victim's machine. The key is derived as:
+
+```text
+SHA-256(ID + "KernX_Salt_2026")
+```
+
+The salt is hardcoded, while the ID is stored in `sys_id.dat` and displayed on the lock screen. The operator does not hold any secret required for decryption, which means files can be decrypted without their involvement.
+
+The unlock code can also be calculated by anyone. It consists of the first eight hexadecimal characters of:
+
+```text
+SHA-256(ID + "KernX_Lab")
+```
+
+The validation is performed locally, with no server-side verification.
+
+Another weakness is that the original files are not securely wiped. Each file is encrypted into a temporary file named `<file>.wlkr.tmp` and then swapped with the original using `File.Replace`. The original file's clusters are merely freed, rather than securely overwritten. As a result, carving unallocated space may potentially recover the original files.
+
+### 2. Disk Wiping
+
+The second weakness is that the disk-wiping routine is not nearly as destructive as it might appear.
+
+The punishment routine zeroes only the first 10 MiB of `\\.\PhysicalDriveN`. On a typical GPT/UEFI disk, this destroys the protective MBR, the primary GPT header and partition-entry array, and the beginning of the EFI System Partition.
+
+However, the Windows partition normally starts well beyond the first 10 MiB, meaning that most user data is likely to remain untouched. The backup GPT structures at the end of the disk should also survive, making it possible to reconstruct the partition table.
+
+In practice, this is more likely to make Windows unbootable, trigger a BSOD, or force the system into recovery mode than to cause irreversible destruction of the entire disk.
+
+### 3. Detection
+
+The ransomware is also relatively easy to detect.
+
+Some useful indicators include:
+
+- The service `WinHostSvc`, the scheduled task `WindowsHostMaintenance`, and paths under `C:\ProgramData\Microsoft\Windows\WinHost\`.
+- The payload names `winsvc.exe`, `winhostctl.exe`, and `winhostmon.exe`, along with the associated registry keys.
+- The mutex `Global\WinHostSvc_Session`, both hardcoded salts, and the strings `@AntiBurzui` and `t.me/KernX_Lab`.
+
+These indicators are covered by the IOC tables and YARA rules included in this repository.
+
+Persistence is also spread across numerous locations: `Run`, `RunOnce`, Active Setup, Winlogon `AppSetup`, `Windows\Load`, a service, and a scheduled task. This makes the ransomware rather noisy and gives defenders several opportunities to spot it.
+
+Overall, it works and does its job. A good sample to take apart.
+
+I hope you enjoyed reading this article and found what you came here for.
+
+Thanks for reading.
+
+**Later, chooms.**
+
