@@ -2833,3 +2833,20 @@ debugging tool. The only identified call site is in the `FormWinlocker`
 constructor (Section 1.1): when the check returns `true`, the program
 logs `debugger attached — exit` and terminates through
 `Environment.Exit(0)`.
+
+# IOCs
+
+## Quick facts
+
+| Item | Value |
+|------|-------|
+| Install directory | `C:\ProgramData\Microsoft\Windows\WinHost\` |
+| Service / task / Run value | `WinHostSvc` / `WindowsHostMaintenance` / `WinHostSvc` |
+| Mutex | `Global\WinHostSvc_Session` |
+| Encrypted-file marker | first 4 bytes `WLKR` (`57 4C 4B 52`) |
+| Victim ID file | `...\WinHost\sys_id.dat`, content `HW:` + 8 hex characters |
+| Countdown | 24 h, stored as remaining seconds in `HKCU\...\WinHost\Countdown\SecondsLeft` |
+| Operator handle / channel | `@AntiBurzui` / `t.me/KernX_Lab` |
+| Punishment | 10 MiB of zeros over the system disk, then `NtRaiseHardError` blue screen |
+
+Evidence tags: **[code]** = read directly in the decompiled code; **[inferred]** = deduced from context.
